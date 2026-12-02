@@ -336,7 +336,8 @@ dialog::backdrop { background:rgba(8,25,37,.55); backdrop-filter:blur(2px); }
 /* ---------- mobile ---------- */
 @media (max-width:720px) {
   .topbar { padding:10px 14px; gap:10px; }
-  .brand .app, .pill { display:none; }
+  .brand .app, .pill, .pill.fr:not(.ko) { display:none; }   /* Frontier resta visibile solo se c'è un problema */
+  .brand { flex:none; }   /* il logo non si restringe sotto gli altri elementi */
   .brand img { height:20px; }
   .layout { grid-template-columns:minmax(0,1fr); grid-template-areas:"player" "src" "pre" "browse" "ext"; padding:14px 14px 96px; gap:14px; }
   .side { display:contents; }
