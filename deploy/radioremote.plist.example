@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- macOS LaunchAgent. Replace /PATH/TO/radio-remote, then:
+     cp deploy/radioremote.plist.example ~/Library/LaunchAgents/com.example.radioremote.plist
+     launchctl load -w ~/Library/LaunchAgents/com.example.radioremote.plist -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.example.radioremote</string>
+  <key>WorkingDirectory</key>
+  <string>/PATH/TO/radio-remote</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/PATH/TO/radio-remote/.venv/bin/uvicorn</string>
+    <string>app:app</string>
+    <string>--host</string>
+    <string>0.0.0.0</string>
+    <string>--port</string>
+    <string>8765</string>
+  </array>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <!-- Leave RADIO_IP empty to auto-discover the radio (SSDP, then /24 scan) -->
+    <key>RADIO_IP</key>
+    <string></string>
+    <key>RADIO_PIN</key>
+    <string>1234</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>/PATH/TO/radio-remote/radio-remote.log</string>
+  <key>StandardErrorPath</key>
+  <string>/PATH/TO/radio-remote/radio-remote.log</string>
+</dict>
+</plist>

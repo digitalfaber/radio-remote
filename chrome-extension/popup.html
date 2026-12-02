@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Radio Remote</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <iframe id="mini" title="Radio Remote" allow="microphone; autoplay" hidden></iframe>
+  <div id="off" hidden>
+    <img src="icons/icon48.png" alt="" width="40" height="40">
+    <b>Radio Remote non risponde</b>
+    <p>Il servizio su <code>localhost:8765</code> non è raggiungibile. Verifica che sia avviato:</p>
+    <code class="cmd">curl http://localhost:8765/api/version</code>
+    <button id="retry">Riprova</button>
+  </div>
+  <div id="wait">Connessione…</div>
+  <script src="popup.js"></script>
+</body>
+</html>

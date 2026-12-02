@@ -1,0 +1,34 @@
+{
+ "brief": {
+  "enabled": false,
+  "time": "07:30",
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "voice": "Alice",
+  "place": "Milano",
+  "lat": 45.46,
+  "lon": 9.19,
+  "ical": "https://calendar.google.com/calendar/ical/<your-private-ical-url>/basic.ics",
+  "listener": "",
+  "length": "medium"
+ },
+ "site": {
+  "enabled": false,
+  "url": "https://example.com",
+  "token": "<token from the DF Now Playing plugin>",
+  "days": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "start": "09:00",
+  "end": "19:00"
+ }
+}

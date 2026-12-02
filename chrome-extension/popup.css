@@ -1,0 +1,11 @@
+:root { --petrol:#1B5C7A; --orange:#E8590C; --bg:#fff; --ink:#1A1A1A; --muted:#6B6A66; --line:#E0DDD8; }
+@media (prefers-color-scheme: dark) { :root { --petrol:#5FA3C4; --orange:#F2702A; --bg:#0E2637; --ink:#EEF2F4; --muted:#93A7B4; --line:#1E4157; } }
+html, body { margin:0; background:var(--bg); color:var(--ink); font:13px/1.4 system-ui, -apple-system, sans-serif; }
+body { width:380px; }
+iframe { display:block; width:380px; height:520px; border:0; }
+#off, #wait { padding:18px; display:flex; flex-direction:column; gap:8px; align-items:flex-start; }
+#wait { color:var(--muted); }
+#off p { margin:0; color:var(--muted); }
+code.cmd { display:block; font-size:11px; background:rgba(127,127,127,.12); border:1px solid var(--line); padding:6px 8px; border-radius:6px; word-break:break-all; user-select:all; }
+button { font:inherit; font-weight:600; color:#fff; background:var(--petrol); border:0; border-radius:8px; padding:6px 14px; cursor:pointer; }
+[hidden] { display:none !important; }

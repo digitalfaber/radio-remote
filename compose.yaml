@@ -1,0 +1,15 @@
+services:
+  radio-remote:
+    build: .
+    image: radio-remote
+    container_name: radio-remote
+    restart: unless-stopped
+    # Host networking is required: SSDP discovery is multicast, and the radio
+    # must reach this server back to fetch streams and the news brief (UPnP/DLNA).
+    # Works on Linux hosts (Raspberry Pi, NAS, VPS on the same LAN).
+    network_mode: host
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./data:/data

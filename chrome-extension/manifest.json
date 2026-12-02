@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Radio Remote · Digital Faber",
+  "short_name": "Radio Remote",
+  "version": "5.11.0",
+  "description": "Mini player per la Hama DIR3110 dalla toolbar di Chrome (richiede Radio Remote attivo su http://localhost:8765).",
+  "action": {
+    "default_title": "Radio Remote",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "host_permissions": ["http://localhost:8765/*"]
+}

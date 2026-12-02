@@ -1,0 +1,56 @@
+[
+ {
+  "uuid": "bc910109-8c16-45dd-a337-83b631b51888",
+  "name": "Oxygen The 80s Hits",
+  "url": "https://oxygenmusic.hu:8443/oxygenthe80shits",
+  "favicon": "https://oxygenmusic.hu/logo192.png",
+  "tags": [
+   "80's",
+   "80s",
+   "classic hits"
+  ],
+  "country": "Hungary",
+  "cc": "HU",
+  "codec": "MP3",
+  "bitrate": 320,
+  "votes": 0,
+  "clicks": 0,
+  "https": false
+ },
+ {
+  "uuid": "568b4761-7069-4521-bb09-e38a2d7abde7",
+  "name": "Radio Yacht Sunsation - Always Summer",
+  "url": "https://sr12.inmystream.it:2020/stream/radioyacht",
+  "favicon": "",
+  "tags": [
+   "lounge radio"
+  ],
+  "country": "Italy",
+  "cc": "IT",
+  "codec": "MP3",
+  "bitrate": 320,
+  "votes": 16,
+  "clicks": 1,
+  "https": true
+ },
+ {
+  "uuid": "75db29d2-9abd-4b2b-b16c-a8decd86a587",
+  "name": "SENSUAL LOUNGE RADIO",
+  "url": "https://kathy.torontocast.com:3590/;?type=http&nocache=1739707069",
+  "favicon": "https://d1ujqdpfgkvqfi.cloudfront.net/favicon-generator/htdocs/favicons/2025-02-16/253ad4a8eaed27bf80efa9d428914089.ico.png",
+  "tags": [
+   "ambient",
+   "ambient lounge",
+   "canada",
+   "chillout",
+   "chillout+lounge"
+  ],
+  "country": "Canada",
+  "cc": "CA",
+  "codec": "MP3",
+  "bitrate": 320,
+  "votes": 0,
+  "clicks": 0,
+  "https": false
+ }
+]

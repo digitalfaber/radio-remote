@@ -1,0 +1,24 @@
+# runtime state and secrets (see *.example.json)
+config.json
+settings.json
+labels.json
+favorites.json
+data/
+static/brief/
+*.log
+.env
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# os / editors
+.DS_Store
+.idea/
+.vscode/
+
+# build
+wordpress/*.zip

@@ -1,0 +1,1857 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B5C7A">
+<title>Radio Remote · Digital Faber</title>
+<script>try { const t = localStorage.getItem('rr-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
+<style>
+:root {
+  --petrol:#1B5C7A; --petrol-2:#164B64; --orange:#E8590C; --deep:#0E2637;
+  --bg:#F8F7F4; --surface:#FFFFFF; --surface-2:#F2F0EC; --ink:#1A1A1A; --muted:#6B6A66;
+  --line:#E0DDD8; --soft:rgba(27,92,122,.08); --soft-o:rgba(232,89,12,.10);
+  --shadow:0 1px 2px rgba(14,38,55,.06), 0 8px 24px rgba(14,38,55,.06);
+  --r:16px; --on-primary:#fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) {
+    --petrol:#5FA3C4; --petrol-2:#7BB6D2; --orange:#F2702A;
+    --bg:#081925; --surface:#0E2637; --surface-2:#13324A; --ink:#EEF2F4; --muted:#93A7B4;
+    --line:#1E4157; --soft:rgba(95,163,196,.12); --soft-o:rgba(242,112,42,.16);
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25); --on-primary:#081925;
+  }
+  :root:not([data-theme=light]) .brand .logo-light { display:none; }
+  :root:not([data-theme=light]) .brand .logo-dark { display:block; }
+}
+:root[data-theme=dark] {
+  --petrol:#5FA3C4; --petrol-2:#7BB6D2; --orange:#F2702A;
+  --bg:#081925; --surface:#0E2637; --surface-2:#13324A; --ink:#EEF2F4; --muted:#93A7B4;
+  --line:#1E4157; --soft:rgba(95,163,196,.12); --soft-o:rgba(242,112,42,.16);
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25); --on-primary:#081925;
+  color-scheme:dark;
+}
+:root[data-theme=light] { color-scheme:light; }
+.brand .logo-dark { display:none; }
+:root[data-theme=dark] .brand .logo-light { display:none; }
+:root[data-theme=dark] .brand .logo-dark { display:block; }
+.seg { display:flex; background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:3px; gap:3px; }
+.seg button { flex:1; padding:7px 10px; border-radius:8px; font-weight:600; font-size:14px; color:var(--muted); }
+.seg button.active { background:var(--surface); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.12); }
+
+* { box-sizing:border-box; }
+html, body { margin:0; background:var(--bg); color:var(--ink); }
+body { font:15px/1.45 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; -webkit-font-smoothing:antialiased; }
+button, select, input { font:inherit; color:inherit; }
+button { cursor:pointer; background:none; border:0; padding:0; }
+button:disabled { cursor:default; opacity:.4; }
+svg.i { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+.hidden { display:none !important; }
+
+/* ---------- topbar ---------- */
+.topbar { position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:16px; padding:12px 24px;
+  background:color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+.brand { display:flex; align-items:center; gap:12px; min-width:0; }
+.brand img { height:24px; width:auto; display:block; }
+.brand .app { font-weight:600; color:var(--muted); padding-left:12px; border-left:1px solid var(--line); white-space:nowrap; }
+.radio-id { margin-left:auto; display:flex; align-items:center; gap:10px; min-width:0; }
+.radio-id b { font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pill.fr { display:inline-flex; align-items:center; gap:5px; }
+.pill.fr::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--muted); }
+.pill.fr.ok::before { background:#2E9E5B; } .pill.fr.ko { color:var(--orange); border-color:var(--orange); } .pill.fr.ko::before { background:var(--orange); }
+.dot { width:8px; height:8px; border-radius:50%; background:var(--muted); flex:none; }
+.dot.on { background:#2EA44F; box-shadow:0 0 0 3px rgba(46,164,79,.18); }
+.dot.err { background:#D93025; }
+.pill { font-size:12px; color:var(--muted); background:var(--surface-2); border:1px solid var(--line); padding:2px 8px; border-radius:99px; font-variant-numeric:tabular-nums; }
+.step-btn { flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-size:16px; font-weight:600; line-height:1; color:var(--muted); border:1px solid var(--line); background:transparent; cursor:pointer; user-select:none; }
+.step-btn:hover { color:var(--ink); background:var(--surface-2); }
+.step-btn:active { transform:scale(.92); }
+.step-btn:disabled { opacity:.35; cursor:default; }
+.eqc-row .step-btn { width:20px; height:20px; font-size:13px; }
+.icon-btn { width:40px; height:40px; border-radius:12px; display:grid; place-items:center; color:var(--muted); }
+.icon-btn:hover { background:var(--surface-2); color:var(--ink); }
+.power { width:44px; height:44px; border-radius:50%; display:grid; place-items:center; background:var(--surface-2); border:1px solid var(--line); color:var(--muted); transition:.2s; }
+.power.on { background:var(--orange); border-color:var(--orange); color:#fff; box-shadow:0 4px 14px rgba(232,89,12,.35); }
+
+/* ---------- layout ---------- */
+.layout { display:grid; gap:20px; padding:24px; max-width:1440px; margin:0 auto;
+  grid-template-columns:240px minmax(0,1fr) 300px;
+  grid-template-rows:auto 1fr;
+  grid-template-areas:"side player pre" "side browse pre"; align-items:start; }
+.side { grid-area:side; display:flex; flex-direction:column; gap:20px; position:sticky; top:88px; }
+.player { grid-area:player; } .presets { grid-area:pre; } .browser { grid-area:browse; }
+/* preset lunghi: la colonna scorre per conto suo e resta visibile */
+.presets { position:sticky; top:88px; max-height:calc(100vh - 112px); overflow-y:auto; }
+.card { background:var(--surface); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow); padding:18px; }
+h2 { margin:0 0 12px; font-size:12px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+.off .needs-power { opacity:.45; pointer-events:none; filter:grayscale(.4); }
+
+/* sorgenti */
+#modes { display:flex; flex-direction:column; gap:4px; }
+.mode { display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:10px; text-align:left; color:var(--ink); position:relative; }
+.mode:hover { background:var(--surface-2); }
+.mode.active { background:var(--soft); color:var(--petrol); font-weight:600; }
+.mode.active::before { content:""; position:absolute; left:0; top:8px; bottom:8px; width:3px; border-radius:3px; background:var(--orange); }
+
+/* player */
+.player { display:grid; grid-template-columns:200px minmax(0,1fr); grid-template-areas:"cover info" "cover controls"; column-gap:28px; row-gap:8px; padding:22px; }
+.cover { grid-area:cover; } .info { grid-area:info; align-self:end; } .controls { grid-area:controls; align-self:start; }
+.cover { width:200px; aspect-ratio:1; border-radius:14px; overflow:hidden; display:grid; place-items:center;
+  background:linear-gradient(135deg, var(--petrol), var(--deep)); color:rgba(255,255,255,.85); position:relative; }
+.cover img { width:100%; height:100%; object-fit:cover; position:absolute; inset:0; background:#fff; }
+.cover svg.i { width:64px; height:64px; stroke-width:1.5; }
+.np-mode { display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:var(--orange); background:var(--soft-o); padding:3px 10px; border-radius:99px; }
+.np-mode .eq { display:inline-flex; gap:2px; align-items:flex-end; height:10px; }
+.np-mode .eq i { width:2px; background:currentColor; border-radius:1px; animation:bar 1s ease-in-out infinite; }
+.np-mode .eq i:nth-child(2){ animation-delay:-.3s } .np-mode .eq i:nth-child(3){ animation-delay:-.6s }
+@keyframes bar { 0%,100%{height:3px} 50%{height:10px} }
+.np-mode:not(.playing) .eq { display:none; }
+.np-title { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+.save-btn { flex:none; margin-top:12px; display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border:1px solid var(--line); border-radius:99px; font-size:13px; font-weight:600; color:var(--petrol); }
+.save-btn:hover { background:var(--soft); border-color:var(--petrol); }
+.save-btn svg.i { width:15px; height:15px; }
+#playName { font-size:28px; line-height:1.15; font-weight:700; margin:10px 0 6px; letter-spacing:-.01em; overflow-wrap:anywhere; }
+#playText { color:var(--muted); min-height:1.45em; overflow-wrap:anywhere; }
+#playMeta { color:var(--muted); font-size:13px; margin-top:4px; }
+.track-links { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; }
+.track-links a { font-size:12px; font-weight:600; text-decoration:none; color:var(--petrol); background:var(--soft); padding:3px 10px; border-radius:99px; }
+.track-links a:hover { background:var(--petrol); color:var(--on-primary); }
+#mic.listening { color:#fff; background:var(--orange); animation:pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { box-shadow:0 0 0 0 rgba(232,89,12,.5); } 50% { box-shadow:0 0 0 8px rgba(232,89,12,0); } }
+.transport { display:flex; align-items:center; gap:10px; margin:6px 0 12px; }
+.t-btn { width:44px; height:44px; border-radius:50%; display:grid; place-items:center; color:var(--ink); }
+.t-btn:hover { background:var(--surface-2); }
+.t-btn.main { width:54px; height:54px; background:var(--petrol); color:var(--on-primary); box-shadow:0 4px 14px rgba(27,92,122,.3); }
+.t-btn.main:hover { background:var(--petrol-2); }
+.t-hint { font-size:12px; color:var(--muted); }
+.vol { display:flex; align-items:center; gap:12px; }
+#mute.on { color:var(--orange); background:var(--soft-o); }
+.vol.muted input[type=range] { opacity:.35; }
+#volLabel { min-width:52px; text-align:right; font-variant-numeric:tabular-nums; color:var(--muted); font-size:13px; }
+input[type=range] { -webkit-appearance:none; appearance:none; flex:1; height:6px; border-radius:6px; outline:none;
+  background:linear-gradient(to right, var(--petrol) var(--p,0%), var(--line) var(--p,0%)); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance:none; width:18px; height:18px; border-radius:50%; background:var(--orange); border:3px solid var(--surface); box-shadow:0 1px 4px rgba(0,0,0,.25); }
+.extras .row { display:block; }
+/* equalizzatore accanto ai comandi di riproduzione */
+.transport { flex-wrap:wrap; }
+.eqx { margin-left:auto; display:flex; flex-direction:column; align-items:flex-end; gap:6px; min-width:0; }
+.eqx-sel { display:inline-flex; align-items:center; gap:6px; color:var(--muted); }
+.eqx-sel select { flex:none; width:auto; max-width:150px; font:inherit; font-size:13px; font-weight:600; color:var(--ink); background-color:var(--surface-2); border-radius:99px; padding:5px 28px 5px 12px; background-position:calc(100% - 15px) 55%, calc(100% - 10px) 55%; }
+.eqc { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:6px 14px; }
+.eqc-bands { display:flex; gap:14px; }
+.eqc-row { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--muted); }
+.eqc-row input[type=range] { flex:none; width:72px; height:4px; }
+.eqc-row input[type=range]::-webkit-slider-thumb { width:14px; height:14px; border-width:2px; }
+.eqc-row input[type=range]::-moz-range-thumb { width:10px; height:10px; border-width:2px; }
+.eqc-row output { width:20px; text-align:right; font-variant-numeric:tabular-nums; }
+.eqc-loud { display:flex; align-items:center; gap:5px; font-size:12px; color:var(--muted); cursor:pointer; }
+.eqc-loud input { accent-color:var(--orange); width:14px; height:14px; margin:0; }
+input[type=range]::-moz-range-thumb { width:14px; height:14px; border-radius:50%; background:var(--orange); border:3px solid var(--surface); }
+
+/* preset */
+#presets { display:flex; flex-direction:column; gap:4px; }
+.preset { display:flex; align-items:center; gap:2px; border-radius:10px; }
+.preset:hover:not(.empty) { background:var(--surface-2); }
+.p-main { flex:1; min-width:0; display:flex; align-items:center; gap:12px; padding:9px 10px; text-align:left; border-radius:10px; }
+.preset.empty .p-main { cursor:default; }
+.preset .nm small { display:block; font-size:11px; color:var(--muted); font-weight:400; }
+.preset .nm input { width:100%; font:inherit; background:var(--surface); border:1px solid var(--petrol); border-radius:8px; padding:4px 8px; }
+.p-act { width:32px; height:32px; border-radius:9px; display:none; place-items:center; color:var(--muted); flex:none; }
+.p-act:hover { background:var(--surface); color:var(--petrol); }
+.p-act svg.i { width:17px; height:17px; }
+.editing .p-act { display:grid; }
+.p-head { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
+.p-head h2 { margin:0; }
+.p-edit { font-size:13px; font-weight:600; color:var(--petrol); padding:4px 10px; border-radius:8px; }
+.p-edit:hover { background:var(--soft); }
+.p-note { display:none; font-size:12px; color:var(--muted); background:var(--surface-2); border-radius:10px; padding:8px 10px; margin-bottom:10px; }
+.editing .p-note { display:block; }
+.presets:has(#pSeg button[data-src=favs].active) .p-note { display:none !important; }
+.p-pick { display:none; align-items:center; justify-content:space-between; gap:8px; font-size:13px; font-weight:600; color:var(--orange); background:var(--soft-o); border-radius:10px; padding:8px 10px; margin-bottom:10px; }
+.picking .p-pick { display:flex; }
+.picking .p-note { display:none; }
+.picking .p-main { outline:1px dashed color-mix(in srgb, var(--orange) 55%, transparent); outline-offset:-2px; }
+.picking .p-main:hover { background:var(--soft-o); }
+.picking .p-act { display:none; }
+.preset .n { width:26px; height:26px; border-radius:8px; display:grid; place-items:center; font-size:12px; font-weight:700; background:var(--soft); color:var(--petrol); flex:none; }
+.preset .nm { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.preset.active { background:var(--soft-o); }
+.preset.active .n { background:var(--orange); color:#fff; }
+.preset.active .nm { font-weight:600; }
+.preset.empty .nm { color:var(--muted); }
+.empty { color:var(--muted); font-size:14px; padding:6px 2px; }
+
+/* sfoglia */
+.browser { padding:0; overflow:hidden; display:flex; flex-direction:column; max-height:min(560px, 70vh); }
+.b-head { display:flex; align-items:center; gap:6px; padding:10px 10px 10px 10px; border-bottom:1px solid var(--line); }
+.crumb { flex:1; min-width:0; padding-left:8px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.b-tools { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:10px 14px; border-bottom:1px solid var(--line); background:var(--surface-2); }
+.btn.sm { padding:6px 12px; font-size:13px; }
+.b-tools .meta { margin-left:auto; }
+.b-search { display:flex; gap:8px; padding:12px 14px; border-bottom:1px solid var(--line); background:var(--surface-2); }
+.b-search input, .tuner input:not([type=range]), select { flex:1; min-width:0; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:9px 12px; }
+.b-search input:focus, .tuner input:focus, select:focus, .field input:focus { outline:2px solid color-mix(in srgb, var(--petrol) 40%, transparent); border-color:var(--petrol); }
+.btn { padding:9px 14px; border-radius:10px; font-weight:600; background:var(--surface-2); border:1px solid var(--line); }
+.btn.primary { background:var(--petrol); border-color:var(--petrol); color:var(--on-primary); }
+.btn:hover:not(:disabled) { filter:brightness(.97); }
+.b-list { overflow:auto; padding:6px; flex:1; }
+.b-item { display:flex; align-items:center; gap:12px; width:100%; padding:10px 12px; border-radius:10px; text-align:left; }
+.b-item:hover { background:var(--surface-2); }
+.b-item .ic { width:32px; height:32px; border-radius:9px; display:grid; place-items:center; background:var(--soft); color:var(--petrol); flex:none; }
+.b-item.play .ic { background:var(--soft-o); color:var(--orange); }
+.b-item .ic svg.i { width:16px; height:16px; }
+.b-item .nm { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.b-item .chev { color:var(--muted); }
+.b-more { margin:6px auto 10px; display:block; }
+.b-msg { padding:28px 18px; text-align:center; color:var(--muted); }
+.spinner { width:22px; height:22px; border-radius:50%; border:3px solid var(--line); border-top-color:var(--petrol); animation:spin .8s linear infinite; margin:24px auto; }
+@keyframes spin { to { transform:rotate(360deg) } }
+
+/* schede Sfoglia / Scopri */
+.b-tabs { display:flex; gap:4px; padding:10px 10px 0; border-bottom:1px solid var(--line); }
+.b-tabs button { padding:8px 14px; font-weight:600; color:var(--muted); border-bottom:2px solid transparent; margin-bottom:-1px; }
+.b-tabs button.active { color:var(--petrol); border-bottom-color:var(--orange); }
+.pane { display:flex; flex-direction:column; min-height:0; flex:1; }
+.d-search { display:flex; gap:8px; padding:12px 14px 8px; }
+.d-search input { flex:1; min-width:0; background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:10px 12px; font:inherit; color:inherit; }
+.d-search input:focus { outline:2px solid color-mix(in srgb, var(--petrol) 40%, transparent); border-color:var(--petrol); }
+.d-opts { display:flex; align-items:center; gap:8px; padding:0 14px 10px; flex-wrap:wrap; border-bottom:1px solid var(--line); }
+.ai-tog { display:inline-flex; align-items:center; gap:6px; font-size:13px; font-weight:600; color:var(--orange); background:var(--soft-o); padding:5px 10px; border-radius:99px; cursor:pointer; }
+.ai-tog.off { color:var(--muted); background:var(--surface-2); }
+.ai-tog input { accent-color:var(--orange); margin:0; }
+.d-note { font-size:13px; color:var(--muted); padding:8px 16px 0; }
+.br-sel select { font:inherit; font-size:13px; font-weight:600; color:var(--muted); background:var(--surface-2); border:1px solid var(--line); border-radius:99px; padding:4px 8px; cursor:pointer; }
+.br-sel.on select { color:var(--petrol); border-color:var(--petrol); background:var(--soft); }
+.br { display:inline-block; font-size:11px; font-weight:700; padding:0 6px; border-radius:6px; margin-left:4px; background:var(--surface-2); color:var(--muted); font-variant-numeric:tabular-nums; }
+.br.mid { background:var(--soft); color:var(--petrol); }
+.br.hi { background:var(--soft-o); color:var(--orange); }
+.d-note:empty { display:none; }
+.st-row { display:flex; align-items:center; gap:12px; padding:8px 10px; border-radius:10px; }
+.st-row:hover { background:var(--surface-2); }
+.st-row.on { background:var(--soft-o); }
+.st-logo { width:40px; height:40px; border-radius:10px; flex:none; background:var(--soft); color:var(--petrol); display:grid; place-items:center; overflow:hidden; }
+.st-logo img { width:100%; height:100%; object-fit:contain; background:#fff; }
+.st-info { flex:1; min-width:0; }
+.st-info b { display:block; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.st-info small { display:block; color:var(--muted); font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.st-btn { width:36px; height:36px; border-radius:50%; display:grid; place-items:center; color:var(--muted); flex:none; }
+.st-btn:hover { background:var(--surface); color:var(--petrol); }
+.st-btn.play { background:var(--petrol); color:var(--on-primary); }
+.st-btn.fav.on { color:var(--orange); }
+.st-btn svg.i { width:18px; height:18px; }
+.p-seg { margin-bottom:12px; }
+.fav-row .p-act { display:none; }
+.editing .fav-row .p-act { display:grid; }
+
+/* FM */
+.tuner { padding:22px 18px; display:flex; flex-direction:column; align-items:center; gap:16px; }
+.freq { font-size:56px; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums; color:var(--petrol); line-height:1; }
+.freq small { font-size:18px; color:var(--muted); font-weight:600; margin-left:6px; }
+.dial { width:100%; max-width:420px; flex:none !important; }
+.steps { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; }
+.sig, .thr { display:flex; align-items:center; gap:10px; width:100%; max-width:420px; font-size:13px; color:var(--muted); }
+.sig > span:first-child, .thr label { width:86px; flex:none; }
+.meter { flex:1; height:8px; border-radius:8px; background:var(--line); position:relative; overflow:visible; }
+.meter i { position:absolute; left:0; top:0; bottom:0; border-radius:8px; background:var(--petrol); transition:width .3s; }
+.meter i.ok { background:#2EA44F; }
+.meter b { position:absolute; top:-4px; bottom:-4px; width:2px; background:var(--orange); border-radius:2px; }
+#sigVal, #thrVal { width:40px; text-align:right; font-variant-numeric:tabular-nums; color:var(--ink); font-weight:600; }
+.rds { font-size:11px; font-weight:700; color:#fff; background:#2EA44F; padding:1px 6px; border-radius:5px; }
+.thr input { flex:1; }
+.tuner form { display:flex; gap:8px; width:100%; max-width:300px; }
+
+/* extras */
+.row { margin-bottom:16px; } .row:last-child { margin-bottom:0; }
+.row label { display:flex; align-items:center; gap:8px; font-weight:600; margin-bottom:8px; }
+.chips { display:flex; flex-wrap:wrap; gap:6px; }
+.chip { padding:6px 12px; border-radius:99px; background:var(--surface-2); border:1px solid var(--line); font-size:13px; font-weight:600; }
+.chip.active { background:var(--petrol); border-color:var(--petrol); color:var(--on-primary); }
+.sub { font-size:12px; color:var(--orange); margin-top:6px; min-height:1em; }
+select { width:100%; appearance:none; background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 18px) 55%, calc(100% - 13px) 55%; background-size:5px 5px; background-repeat:no-repeat; padding-right:32px; }
+
+/* tab bar (mobile) */
+.tabbar { display:none; }
+
+
+/* sezioni pieghevoli nelle impostazioni */
+details.sec > summary { list-style:none; cursor:pointer; display:flex; align-items:center; gap:10px; }
+details.sec > summary::-webkit-details-marker { display:none; }
+details.sec > summary h2 { margin:0; flex:1; }
+details.sec > summary::after { content:"▸"; color:var(--muted); transition:transform .15s; }
+details.sec[open] > summary::after { transform:rotate(90deg); }
+details.sec[open] > summary { margin-bottom:12px; }
+.row { display:flex; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+.row .lbl { width:62px; color:var(--muted); font-size:14px; font-weight:400; flex:none; margin:0; }
+.row .grow { flex:1; min-width:0; }
+.inp { background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:8px 10px; font:inherit; color:inherit; }
+.inp.sm { width:96px; }
+input[type=time].inp.sm { width:118px; }
+textarea.inp { resize:vertical; font-size:13px; }
+.tog { display:inline-flex; align-items:center; gap:8px; font-weight:600; }
+.tog input, .checks input { accent-color:var(--orange); }
+.checks label { display:inline-flex; align-items:center; gap:6px; font-size:14px; margin-right:6px; }
+.daychips .chip { min-width:38px; text-align:center; padding:5px 8px; }
+.brief-skip { margin-top:8px; border-color:var(--orange); color:var(--orange); }
+.row[hidden] { display:none; }
+.brief-text { white-space:pre-wrap; font-family:inherit; font-size:13px; line-height:1.5; background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin:8px 0 0; }
+code.url { font-size:12px; background:var(--surface-2); border:1px solid var(--line); border-radius:8px; padding:6px 8px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.evlist { margin:4px 0 8px; padding-left:18px; font-size:13px; color:var(--muted); }
+.ok-t { color:#2f9e44; } .ko-t { color:var(--orange); }
+/* dialog impostazioni */
+dialog { border:1px solid var(--line); border-radius:18px; background:var(--surface); color:var(--ink); padding:0; width:min(520px, calc(100vw - 32px)); box-shadow:0 24px 64px rgba(0,0,0,.3); }
+dialog::backdrop { background:rgba(8,25,37,.55); backdrop-filter:blur(2px); }
+.dlg > div { padding:18px 20px; border-bottom:1px solid var(--line); }
+.dlg > div:last-child { border-bottom:0; }
+.dlg-h { display:flex; align-items:center; justify-content:space-between; }
+.dlg-h h3 { margin:0; font-size:17px; }
+.field { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+.field label { width:72px; color:var(--muted); font-size:14px; }
+.field input { flex:1; min-width:0; background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:9px 12px; }
+.found { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 0; border-top:1px solid var(--line); }
+.found small { color:var(--muted); display:block; }
+.meta { font-size:13px; color:var(--muted); }
+.w100 { width:100%; }
+.about { text-align:center; } .about a { color:var(--petrol); }
+
+#osd { position:fixed; left:50%; top:96px; transform:translateX(-50%); z-index:15; background:color-mix(in srgb, var(--deep) 92%, transparent); color:#fff; padding:10px 18px; border-radius:12px; font-weight:600; font-variant-numeric:tabular-nums; box-shadow:0 8px 24px rgba(0,0,0,.25); pointer-events:none; opacity:0; transition:opacity .15s; }
+#osd.show { opacity:1; }
+.kbd-hint { font-size:12px; color:var(--muted); line-height:1.8; }
+.kbd-hint kbd { font:inherit; font-size:11px; font-weight:700; padding:1px 6px; border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; background:var(--surface-2); color:var(--ink); }
+.keys h2 { margin-bottom:10px; }
+.kbd-list { display:grid; grid-template-columns:auto 1fr; gap:8px 10px; margin:0; align-items:center; font-size:13px; }
+.kbd-list dt { display:flex; gap:3px; white-space:nowrap; }
+.kbd-list dd { margin:0; color:var(--ink); }
+.kbd-list dd span { color:var(--muted); font-size:12px; }
+.kbd-list kbd { font:inherit; font-size:11px; font-weight:700; min-width:20px; text-align:center; padding:1px 5px; border:1px solid var(--line); border-bottom-width:2px; border-radius:5px; background:var(--surface-2); color:var(--ink); }
+@media (hover:none) { .kbd-row { display:none !important; } }
+#err { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); max-width:min(520px, calc(100vw - 32px)); background:#B42318; color:#fff; padding:12px 16px; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,.25); z-index:20; }
+
+/* ---------- tablet ---------- */
+@media (max-width:1100px) {
+  .layout { grid-template-columns:220px minmax(0,1fr); grid-template-rows:auto; grid-template-areas:"side player" "side browse" "side pre"; }
+  .presets { position:static; max-height:none; }
+  .player { grid-template-columns:160px minmax(0,1fr); } .cover { width:160px; }
+}
+/* ---------- mobile ---------- */
+@media (max-width:720px) {
+  .topbar { padding:10px 14px; gap:10px; }
+  .brand .app, .pill { display:none; }
+  .brand img { height:20px; }
+  .layout { grid-template-columns:minmax(0,1fr); grid-template-areas:"player" "src" "pre" "browse" "ext"; padding:14px 14px 96px; gap:14px; }
+  .side { display:contents; }
+  .sources { grid-area:src; } .extras { grid-area:ext; }
+  .keys { display:none; }
+  .player { grid-template-columns:96px minmax(0,1fr); grid-template-areas:"cover info" "controls controls"; column-gap:16px; padding:16px; }
+  .info { align-self:center; }
+  .radio-id b { display:none; }
+  .cover { width:96px; } .cover svg.i { width:40px; height:40px; }
+  #playName { font-size:20px; margin-top:8px; }
+  .transport { margin:4px 0 0; justify-content:center; }
+  .eqx { margin-left:0; width:100%; align-items:center; }
+  .eqc { justify-content:center; }
+  .eqc-bands { flex-direction:column; align-items:center; gap:6px; }
+  .eqc-row input[type=range] { width:110px; }
+  .sources { padding:0; background:none; border:0; box-shadow:none; }
+  .sources h2 { display:none; }
+  #modes { flex-direction:row; overflow-x:auto; gap:8px; padding-bottom:2px; scrollbar-width:none; }
+  .mode { white-space:nowrap; background:var(--surface); border:1px solid var(--line); border-radius:99px; padding:8px 14px; }
+  .mode.active { background:var(--petrol); color:var(--on-primary); border-color:var(--petrol); }
+  .mode.active::before { display:none; }
+  .layout[data-tab=presets] .browser, .layout[data-tab=presets] .extras,
+  .layout[data-tab=browse] .presets, .layout[data-tab=browse] .extras,
+  .layout[data-tab=more] .presets, .layout[data-tab=more] .browser { display:none; }
+  .browser { max-height:none; }
+  #dGenres { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; flex:1; min-width:0; }
+  #dGenres .chip { white-space:nowrap; }
+  .d-opts { flex-wrap:nowrap; }
+  .tabbar { display:flex; position:fixed; left:0; right:0; bottom:0; z-index:6; background:var(--surface); border-top:1px solid var(--line); padding:6px 8px calc(6px + env(safe-area-inset-bottom)); }
+  .tabbar button { flex:1; display:flex; flex-direction:column; align-items:center; gap:2px; padding:6px; font-size:12px; font-weight:600; color:var(--muted); border-radius:10px; }
+  .tabbar button.active { color:var(--petrol); background:var(--soft); }
+  dialog { width:100vw; max-width:100vw; height:100dvh; max-height:100dvh; border-radius:0; margin:0; }
+}
+</style>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/static/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+
+<!-- Icone SVG riutilizzate -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M6.3 6.3a8 8 0 1 0 11.4 0"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-radio" viewBox="0 0 24 24"><path d="M4.9 19.1a10 10 0 0 1 0-14.2"/><path d="M7.8 16.2a6 6 0 0 1 0-8.4"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4"/><path d="M19.1 4.9a10 10 0 0 1 0 14.2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 20 9 12l10-8z" fill="currentColor" stroke="none"/><path d="M5 19V5"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="m5 4 10 8-10 8z" fill="currentColor" stroke="none"/><path d="M19 5v14"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-eq" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.9"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3 4.5 6.6 4.5c2 0 3.4 1.1 4.2 2.4h2.4c.8-1.3 2.2-2.4 4.2-2.4 3.6 0 5.4 3.7 3.8 6.9C19 15.6 12 20 12 20z"/></symbol>
+  <symbol id="i-heart-f" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9.2-8.6C1.2 8.2 3 4.5 6.6 4.5c2 0 3.4 1.1 4.2 2.4h2.4c.8-1.3 2.2-2.4 4.2-2.4 3.6 0 5.4 3.7 3.8 6.9C19 15.6 12 20 12 20z" fill="currentColor"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></symbol>
+  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-mini" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="12" y="12" width="7" height="6" rx="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="brand">
+    <img class="logo-light" src="/static/logo.png" alt="Digital Faber">
+    <img class="logo-dark" src="/static/logo-dark.png" alt="Digital Faber">
+    <span class="app">Radio Remote</span>
+  </div>
+  <div class="radio-id">
+    <span class="dot" id="dot"></span>
+    <b id="name">Connessione…</b>
+    <span class="pill" id="ip"></span>
+    <span class="pill fr" id="fr" hidden>Frontier</span>
+  </div>
+  <button class="icon-btn hidden" id="mic" aria-label="Comando vocale" title="Comando vocale (V)"><svg class="i"><use href="#i-mic"/></svg></button>
+  <button class="icon-btn" id="openMini" aria-label="Mini player" title="Apri il mini player"><svg class="i"><use href="#i-mini"/></svg></button>
+  <a class="icon-btn" href="/help" aria-label="Guida" title="Guida"><svg class="i"><use href="#i-help"/></svg></a>
+  <button class="icon-btn" id="gear" aria-label="Impostazioni"><svg class="i"><use href="#i-gear"/></svg></button>
+  <button class="power" id="power" aria-label="Accendi o metti in standby"><svg class="i"><use href="#i-power"/></svg></button>
+</header>
+
+<main class="layout" id="app" data-tab="presets">
+ <div class="side">
+  <aside class="card sources needs-power">
+    <h2>Sorgenti</h2>
+    <nav id="modes"></nav>
+  </aside>
+  <aside class="card extras">
+    <div class="row needs-power">
+      <label><svg class="i"><use href="#i-moon"/></svg>Sleep timer</label>
+      <div class="chips" id="sleepChips"></div>
+      <div class="sub" id="sleepInfo"></div>
+    </div>
+  </aside>
+  <aside class="card keys kbd-row">
+    <h2>Tastiera</h2>
+    <dl class="kbd-list">
+      <dt><kbd>↑</kbd><kbd>↓</kbd></dt><dd>Volume <span>(<kbd>⇧</kbd> ±3)</span></dd>
+      <dt><kbd>M</kbd></dt><dd>Muto</dd>
+      <dt><kbd>←</kbd><kbd>→</kbd></dt><dd>Stazione, preset, brano <span>(FM: scan)</span></dd>
+      <dt><kbd>⇧</kbd><kbd>←</kbd><kbd>→</kbd></dt><dd>FM ±0,05 MHz</dd>
+      <dt><kbd>V</kbd></dt><dd>Comando vocale</dd>
+    </dl>
+  </aside>
+ </div>
+
+  <section class="card player">
+    <div class="cover" id="cover"><svg class="i"><use href="#i-radio"/></svg><img id="graphic" alt="" hidden></div>
+    <div class="info">
+      <span class="np-mode" id="npMode"><span class="eq"><i></i><i></i><i></i></span><span id="npModeLabel">—</span></span>
+      <div class="np-title">
+        <div id="playName">—</div>
+        <button class="save-btn needs-power" id="saveStation" title="Salva la stazione in onda in un preset"><svg class="i"><use href="#i-star"/></svg>Salva</button>
+      </div>
+      <div id="playText"></div>
+      <div id="playMeta"></div>
+      <div class="track-links hidden" id="trackLinks"></div>
+      <button class="btn sm brief-skip" id="briefSkip" type="button" hidden>⏭ Salta il radiogiornale</button>
+    </div>
+    <div class="controls">
+    <div class="transport needs-power" id="transport">
+      <button class="t-btn" id="prev" aria-label="Precedente"><svg class="i"><use href="#i-prev"/></svg></button>
+      <button class="t-btn main" id="playPause" aria-label="Play/pausa"><svg class="i"><use href="#i-play"/></svg></button>
+      <button class="t-btn" id="next" aria-label="Successivo"><svg class="i"><use href="#i-next"/></svg></button>
+      <span class="t-hint" id="tHint"></span>
+      <div class="eqx" id="eqBox">
+        <span class="eqx-sel" title="Equalizzatore"><svg class="i"><use href="#i-eq"/></svg><select id="eqSel" aria-label="Equalizzatore"></select></span>
+        <div class="eqc" id="eqCustom" hidden>
+          <div class="eqc-bands" id="eqBands"></div>
+          <label class="eqc-loud" title="Loudness: rinforza bassi e alti a volume basso"><input type="checkbox" id="eqLoud">Loudness</label>
+        </div>
+      </div>
+    </div>
+    <div class="vol needs-power">
+      <button class="icon-btn" id="mute" aria-label="Mute"><svg class="i"><use href="#i-vol"/></svg></button>
+      <button class="step-btn" id="volDown" type="button" aria-label="Volume giù" title="Volume −1 (↓)">−</button>
+      <input id="volume" type="range" min="0" max="32" step="1" aria-label="Volume">
+      <button class="step-btn" id="volUp" type="button" aria-label="Volume su" title="Volume +1 (↑)">+</button>
+      <span id="volLabel">–</span>
+    </div>
+    </div>
+  </section>
+
+  <section class="card browser needs-power" id="browser">
+    <div class="b-tabs" id="bTabs">
+      <button data-pane="browse" class="active">Sfoglia</button>
+      <button data-pane="discover">Scopri</button>
+    </div>
+    <div class="pane" id="paneBrowse">
+    <div class="b-head">
+      <button class="icon-btn" id="bBack" aria-label="Indietro"><svg class="i"><use href="#i-back"/></svg></button>
+      <div class="crumb" id="crumb">Sfoglia</div>
+      <button class="icon-btn" id="bHome" aria-label="Menu principale"><svg class="i"><use href="#i-home"/></svg></button>
+    </div>
+    <div class="b-tools hidden" id="dabTools">
+      <button class="btn sm" id="dabScan">↻ Scansione completa</button>
+      <button class="btn sm" id="dabPrune">Rimuovi non ricevibili</button>
+      <span class="meta" id="dabMsg"></span>
+    </div>
+    <form class="b-search hidden" id="bSearch">
+      <input id="bTerm" placeholder="Cerca stazione…" autocomplete="off" enterkeyhint="search">
+      <button class="btn primary" type="submit">Cerca</button>
+    </form>
+    <div class="b-list" id="bList"></div>
+    <div class="tuner hidden" id="tuner">
+      <div class="freq"><span id="freq">—</span><small>MHz</small></div>
+      <input class="dial" id="dial" type="range" step="50" aria-label="Frequenza">
+      <div class="steps">
+        <button class="btn" data-step="-1000">−1</button>
+        <button class="btn" data-step="-50">−0,05</button>
+        <button class="btn" data-step="50">+0,05</button>
+        <button class="btn" data-step="1000">+1</button>
+      </div>
+      <div class="sig"><span>Segnale</span><div class="meter"><i id="sigBar" style="width:0"></i><b id="sigMark"></b></div><span id="sigVal">—</span><span class="rds hidden" id="rdsBadge">RDS</span></div>
+      <div class="thr"><label for="thr">Qualità min.</label><input id="thr" type="range" min="0" max="100" step="1"><span id="thrVal"></span></div>
+      <form id="freqForm"><input id="freqIn" inputmode="decimal" placeholder="es. 104,5"><button class="btn primary" type="submit">Vai</button></form>
+      <div class="meta" id="seekMsg">Scan con ⏮ ⏭ o con le frecce ← →: salta le stazioni sotto soglia</div>
+    </div>
+    </div>
+    <div class="pane hidden" id="paneDiscover">
+      <form class="d-search" id="dForm">
+        <input id="dQ" placeholder="Cosa vuoi ascoltare? es. jazz tranquillo per lavorare" autocomplete="off" enterkeyhint="search">
+        <button class="btn primary" type="submit">Cerca</button>
+      </form>
+      <div class="d-opts">
+        <label class="ai-tog" id="aiTog" title="Interpreta la richiesta con l'AI"><input type="checkbox" id="dAI" checked><svg class="i" style="width:15px;height:15px"><use href="#i-sparkle"/></svg>AI</label>
+        <label class="br-sel" id="brSel" title="Qualità audio minima (bitrate dichiarato dalla stazione)">
+          <select id="dBr" aria-label="Qualità minima">
+            <option value="0">Qualità: tutte</option><option value="96">≥ 96 kbps</option><option value="128">≥ 128 kbps</option>
+            <option value="192">≥ 192 kbps</option><option value="256">≥ 256 kbps</option><option value="320">≥ 320 kbps</option>
+          </select>
+        </label>
+        <div class="chips" id="dGenres"></div>
+      </div>
+      <div class="d-note" id="dNote"></div>
+      <div class="b-list" id="dList"><div class="b-msg">Cerca per genere, atmosfera, paese o nome.<br>Oltre 40.000 stazioni da Radio Browser.</div></div>
+    </div>
+  </section>
+
+  <aside class="card presets needs-power">
+    <div class="p-head"><h2 id="presetsTitle">Preset</h2><button class="p-edit" id="presetEdit">Modifica</button></div>
+    <div class="seg p-seg" id="pSeg"><button data-src="radio" class="active">Preset radio</button><button data-src="favs">Preferiti</button></div>
+    <div class="p-pick"><span id="pickText">Scegli lo slot</span><button class="p-edit" id="pickCancel">Annulla</button></div>
+    <div class="p-note">✎ nome personalizzato (solo qui, non sulla radio) · ⤓ salva la stazione in onda nello slot.<br>Eliminare e riordinare non sono supportati da questa radio.</div>
+    <div id="presets"><div class="empty">—</div></div>
+  </aside>
+
+</main>
+
+<nav class="tabbar" id="tabbar">
+  <button data-tab="presets" class="active"><svg class="i"><use href="#i-star"/></svg>Preset</button>
+  <button data-tab="browse"><svg class="i"><use href="#i-list"/></svg>Sfoglia</button>
+  <button data-tab="more"><svg class="i"><use href="#i-more"/></svg>Altro</button>
+</nav>
+
+<dialog id="settings">
+  <div class="dlg">
+    <div class="dlg-h"><h3>Impostazioni</h3><button class="icon-btn" id="closeSettings" aria-label="Chiudi"><svg class="i"><use href="#i-x"/></svg></button></div>
+    <div>
+      <div class="field"><label for="cfgIp">IP radio</label><input id="cfgIp" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="cfgPin">PIN</label><input id="cfgPin" inputmode="numeric" autocomplete="off"></div>
+      <button class="btn primary w100" id="saveCfg">Salva e prova</button>
+    </div>
+    <div>
+      <h2>Aspetto</h2>
+      <div class="seg" id="themeSeg">
+        <button data-theme="auto">Automatico</button>
+        <button data-theme="light">Chiaro</button>
+        <button data-theme="dark">Scuro</button>
+      </div>
+    </div>
+    <div>
+      <h2>Ricerca AI (Claude)</h2>
+      <div class="field"><label for="aiKey">Chiave API</label><input id="aiKey" type="password" placeholder="sk-ant-…" autocomplete="off"></div>
+      <button class="btn w100" id="saveAI">Salva chiave</button>
+      <div class="meta" id="aiStatus" style="margin-top:8px"></div>
+    </div>
+    <div>
+      <details class="sec" id="briefSec">
+        <summary><h2>Radiogiornale</h2><span class="meta" id="briefBadge"></span></summary>
+        <div class="row"><label class="tog"><input type="checkbox" id="bOn"> Attivo</label>
+          <select id="bTrigger" class="grow"><option value="power_on">Alla prima accensione del giorno</option><option value="schedule">A un orario fisso</option></select></div>
+        <div class="row" id="bRowSched"><span class="lbl">Orario</span><input type="time" id="bTime" class="inp sm">
+          <span class="meta">la radio si accende da sola</span></div>
+        <div class="row" id="bRowPower"><span class="lbl">Entro le</span><input type="time" id="bWindow" class="inp sm">
+          <span class="meta">preparato dalle</span><input type="time" id="bPrepare" class="inp sm"></div>
+        <div class="row daychips" id="bDays"></div>
+        <div class="row"><label class="lbl" for="bVoice">Voce</label><select id="bVoice" class="grow"></select>
+          <button class="btn sm" id="bVoiceTest" type="button">▶ Prova</button></div>
+        <div class="row"><label class="lbl" for="bRate">Ritmo</label>
+          <select id="bRate" class="grow"><option value="140">Lento</option><option value="165">Calmo</option><option value="175">Sciolto</option><option value="185">Normale</option><option value="205">Svelto</option></select>
+          <select id="bSting" class="grow"><option value="swoosh">Stacco: swoosh</option><option value="bell">Stacco: campanello</option><option value="none">Nessuno stacco</option></select></div>
+        <div class="row"><label class="lbl" for="bLength">Durata</label>
+          <select id="bLength" class="grow"><option value="short">Breve · ~2 min, una frase per notizia</option><option value="medium">Media · ~3 min, un breve paragrafo per notizia</option><option value="long">Lunga · ~5 min, due paragrafi per notizia</option></select></div>
+        <div class="row"><label class="lbl" for="bVol">Volume</label><input type="number" id="bVol" class="inp sm" min="0" max="40">
+          <label class="lbl" for="bAfter" style="width:auto">poi</label><select id="bAfter" class="grow"></select></div>
+        <div class="row checks">
+          <label><input type="checkbox" id="bWeather"> Meteo</label><label><input type="checkbox" id="bAgenda"> Agenda</label>
+          <label><input type="checkbox" id="bNews"> Notizie</label><label><input type="checkbox" id="bFun"> Curiosità</label></div>
+        <div class="row"><label class="lbl" for="bPlace">Località</label><input id="bPlace" class="inp grow" autocomplete="off"></div>
+        <div class="row"><label class="lbl" for="bIcal">Agenda</label><input id="bIcal" type="password" class="inp grow" placeholder="Indirizzo segreto iCal (https://…)" autocomplete="off">
+          <button class="btn sm" id="bIcalClear" type="button" hidden>Rimuovi</button></div>
+        <div class="row"><label class="lbl" for="bExclude">Escludi</label><input id="bExclude" class="inp grow" placeholder="eventi che contengono… (separati da virgola)" autocomplete="off"></div>
+        <div class="row"><label class="lbl" for="bAgendaMode"></label><select id="bAgendaMode" class="grow">
+          <option value="summary">Agenda: solo riepilogo</option>
+          <option value="full">Agenda: orari e titoli</option></select></div>
+        <div class="row"><label class="lbl" for="bHead">Notizie</label><input id="bHead" class="inp grow" placeholder="Classifica d'importanza (RSS), es. Google News Italia" autocomplete="off"></div>
+        <div class="row"><label class="lbl" for="bFeeds"></label><textarea id="bFeeds" class="inp grow" rows="2" placeholder="Feed RSS degli articoli, uno per riga"></textarea></div>
+        <div class="row"><label class="lbl" for="bMax"></label><select id="bMax" class="grow">
+          <option value="2">2 notizie</option><option value="3">3 notizie</option><option value="4">4 notizie</option><option value="5">5 notizie</option></select></div>
+        <div class="row"><button class="btn primary" id="bSave" type="button">Salva</button>
+          <button class="btn" id="bPlay" type="button">▶ Ascolta ora</button>
+          <button class="btn" id="bPreview" type="button">📝 Testo</button></div>
+        <div class="meta" id="bStatus"></div>
+        <pre class="brief-text" id="bText" hidden></pre>
+        <audio id="bAudio" hidden></audio>
+      </details>
+    </div>
+    <div>
+      <details class="sec" id="callSec">
+        <summary><h2>Telefonate</h2><span class="meta" id="callBadge"></span></summary>
+        <p class="meta">Indirizzi da usare in MacroDroid (azione Richiesta HTTP, GET):</p>
+        <div class="row"><span class="lbl">Inizio</span><code class="url grow" id="callStart">…</code><button class="btn sm" type="button" data-copy="callStart">Copia</button></div>
+        <div class="row"><span class="lbl">Fine</span><code class="url grow" id="callEnd">…</code><button class="btn sm" type="button" data-copy="callEnd">Copia</button></div>
+        <div class="meta">Ultimi eventi:</div>
+        <ul class="evlist" id="callEvents"></ul>
+        <a class="meta" href="/api/call/log" target="_blank" rel="noopener">Registro completo ↗</a>
+      </details>
+    </div>
+    <div>
+      <details class="sec" id="siteSec">
+        <summary><h2>Sito web · "sto ascoltando"</h2><span class="meta" id="siteBadge"></span></summary>
+        <div class="row"><label class="tog"><input type="checkbox" id="sOn"> Invia cosa suona al sito</label></div>
+        <div class="row"><label class="lbl" for="sUrl">Sito</label><input id="sUrl" class="inp grow" placeholder="https://example.com" autocomplete="off"></div>
+        <div class="row"><label class="lbl" for="sToken">Token</label><input id="sToken" type="password" class="inp grow" placeholder="dal plugin DF Now Playing" autocomplete="off"></div>
+        <div class="row"><span class="lbl">Orario</span><input type="time" id="sStart" class="inp sm"> – <input type="time" id="sEnd" class="inp sm"></div>
+        <div class="row daychips" id="sDays"></div>
+        <div class="row"><button class="btn primary" id="sSave" type="button">Salva</button><button class="btn" id="sTest" type="button">Prova invio</button></div>
+        <div class="meta" id="sStatus"></div>
+      </details>
+    </div>
+    <div>
+      <h2>Ricerca in rete</h2>
+      <button class="btn w100" id="discoverBtn"><svg class="i" style="vertical-align:-4px"><use href="#i-search"/></svg> Cerca radio <span class="meta">(~5 s)</span></button>
+      <div id="foundList"></div>
+    </div>
+    <div class="meta"><div id="cfgStatus">Stato: …</div><div id="cfgLast">Ultima ricerca: mai</div></div>
+    <div class="meta about">Radio Remote <b id="appVer">v5.11.0</b> · <a href="https://digitalfaber.it" target="_blank" rel="noopener">Digital Faber</a> · <a href="/help">Guida</a></div>
+  </div>
+</dialog>
+<div id="osd"></div>
+<div id="err" hidden></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const icon = (id, cls = 'i') => `<svg class="${cls}"><use href="#i-${id}"/></svg>`;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let st = null, dragging = false, presetList = [];
+let nav = { modeKey: null, stack: [], items: [], more: false, searchKey: null, loading: false };
+
+const SLEEP_OPTS = [0, 15, 30, 45, 60, 90];
+
+// ------------------------------------------------------------------ api
+async function api(path, body, method) {
+  const opt = body === undefined ? (method ? { method } : {}) : { method: method || 'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body) };
+  const r = await fetch(path, opt);
+  if (!r.ok) {
+    let msg = r.statusText;
+    try { msg = (await r.json()).detail || msg; } catch {}
+    throw new Error(msg);
+  }
+  return r.json();
+}
+
+function showErr(e) {
+  const b = $('#err');
+  const d = $('#settings');
+  const host = d.open ? d : document.body;   // il dialog sta nel top layer
+  if (b.parentNode !== host) host.appendChild(b);
+  b.textContent = e.message || String(e);
+  b.hidden = false;
+  clearTimeout(showErr.t);
+  showErr.t = setTimeout(() => b.hidden = true, 5000);
+}
+
+async function run(fn) {
+  try { await fn(); } catch (e) { showErr(e); }
+  await loadState();
+}
+
+// ---------------------------------------------------------------- modi
+let modeForce = null;
+const curMode = () => st?.modes.find(m => m.key === st.mode);
+const curKind = () => st?.external ? 'stream' : modeKind(curMode());
+function modeKind(m) {
+  const id = (m?.id || '').toUpperCase(), lb = (m?.label || '').toUpperCase();
+  const t = id + ' ' + lb;
+  if (/AUX|LINE/.test(t)) return 'aux';
+  if (/BLUETOOTH|\bBT\b/.test(t)) return 'bt';
+  if (/DAB/.test(t)) return 'dab';
+  if (id === 'FM' || /\bFM\b/.test(lb)) return 'fm';
+  if (/\bIR\b|INTERNET/.test(t)) return 'ir';
+  if (/MP|MUSIC|SPOTIFY|UPNP|DMR|USB|CD|AIRPLAY|DEEZER|TIDAL|AMAZON|QOBUZ|PODCAST/.test(t)) return 'track';
+  return 'ir';
+}
+
+// --------------------------------------------------------------- stato
+async function loadState() {
+  try {
+    st = await api('/api/state');
+    $('#dot').className = 'dot ' + (st.power ? 'on' : '');
+    render();
+  } catch (e) {
+    $('#dot').className = 'dot err';
+    $('#name').textContent = 'Radio non raggiungibile';
+    showErr(e);
+  }
+}
+
+function render() {
+  if (!st) return;
+  const m = curMode(), kind = st.external ? 'stream' : modeKind(m), ext = st.external;
+  $('#app').classList.toggle('off', !st.power);
+  $('#name').textContent = st.name;
+  $('#ip').textContent = st.ip;
+  $('#power').classList.toggle('on', st.power);
+
+  // now playing
+  const live = kind === 'ir' || kind === 'dab';           // dirette: niente pausa, solo stop
+  const playing = st.power && st.playStatus === 2 && !st.stopped;
+  $('#npMode').classList.toggle('playing', playing);
+  $('#npModeLabel').textContent = st.power ? (ext ? 'Stream · Scopri' : (m?.label || '—')) : 'Standby';
+  $('#playName').textContent = !st.power ? 'Radio in standby'
+    : ext ? ext.name : (st.playName || (kind === 'fm' && st.frequency > 0 ? fmt(st.frequency) + ' MHz' : '—'));
+  $('#playText').textContent = !st.power ? 'Premi ⏻ per accendere'
+    : ext ? (ext.title || (st.playText && !/^https?:/.test(st.playText) ? st.playText : '')) : (st.playText || '');
+  $('#playMeta').textContent = ext ? stationMeta(ext) : [st.artist, st.album].filter(Boolean).join(' · ');
+  const briefOn = st.power && (st.brief === 'playing' || ext?.uuid === 'rr-brief');
+  $('#briefSkip').hidden = !briefOn;
+  if (st.brief === 'preparing' && !render.prepTold) { osd('📰 Preparo il radiogiornale…'); render.prepTold = true; }
+  if (st.brief !== 'preparing') render.prepTold = false;
+  renderTrackLinks();
+  const img = $('#graphic'), cover = st.power ? (ext ? ext.favicon : st.graphic) : '';
+  if (cover) { if (img.getAttribute('src') !== cover) { img.hidden = false; img.src = cover; } }
+  else img.hidden = true;
+
+  // transport
+  const showTrack = kind === 'track' || kind === 'bt';
+  $('#prev').classList.toggle('hidden', !(showTrack || kind === 'fm'));
+  $('#next').classList.toggle('hidden', !(showTrack || kind === 'fm'));
+  $('#playPause').classList.toggle('hidden', kind === 'fm' || kind === 'aux');
+  $('#playPause').innerHTML = icon(live ? (st.stopped ? 'play' : 'stop') : (playing ? 'pause' : 'play'));
+  $('#playPause').title = live ? (st.stopped ? 'Riprendi' : 'Stop') : (playing ? 'Pausa' : 'Play');
+  if (st.power && st.stopped) $('#npModeLabel').textContent += ' · fermo';
+  const fr = st.frontier || {};
+  $('#tHint').textContent = kind === 'fm' ? 'Scan stazioni' : (kind === 'ir' && fr.ok === false ? 'Portale Frontier giù: usa i Preferiti' : '');
+  const frp = $('#fr');
+  frp.hidden = fr.ok == null;
+  frp.classList.toggle('ok', fr.ok === true); frp.classList.toggle('ko', fr.ok === false);
+  frp.title = fr.ok ? `Portale Radio Internet raggiungibile (${fr.ms} ms)`
+    : `Portale Radio Internet non risponde (${fr.detail || 'errore'})` + (fr.since ? ` dalle ${new Date(fr.since * 1000).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' })}` : '');
+  $('#saveStation').classList.toggle('hidden', !['ir', 'dab', 'fm', 'stream'].includes(kind) || !st.power);
+  const isFav = ext && favs.some(f => f.uuid === ext.uuid);
+  $('#saveStation').innerHTML = ext ? `${icon(isFav ? 'heart-f' : 'heart')}${isFav ? 'Nei preferiti' : 'Preferito'}` : `${icon('star')}Salva`;
+  $('#saveStation').title = ext ? 'Aggiungi o togli dai preferiti di Radio Remote' : 'Salva la stazione in onda in un preset';
+
+  // volume
+  const v = $('#volume');
+  v.max = st.volumeMax;
+  if (!dragging) v.value = st.volume;
+  paintRange(v);
+  $('#volLabel').textContent = `${v.value}/${st.volumeMax}`;
+  $('#mute').innerHTML = icon(st.mute ? 'mute' : 'vol');
+  $('#mute').classList.toggle('on', st.mute);
+  $('#mute').title = st.mute ? 'Riattiva audio (M)' : 'Muto (M)';
+  document.querySelector('.vol').classList.toggle('muted', st.mute);
+  if (st.mute && !dragging) $('#volLabel').textContent = 'Muto';
+
+  // sorgenti
+  const box = $('#modes');
+  box.innerHTML = '';
+  for (const mm of st.modes) {
+    const b = document.createElement('button');
+    b.className = 'mode' + (mm.key === st.mode ? ' active' : '');
+    b.textContent = mm.label;
+    b.onclick = () => run(async () => {
+      const r = await api('/api/mode', { key: mm.key, force: modeForce === mm.key });
+      if (r.blocked) {                         // portale Frontier giù: secondo clic entro 15 s = passa comunque
+        modeForce = mm.key; setTimeout(() => { modeForce = null; }, 15000);
+        throw new Error(r.detail);
+      }
+      modeForce = null;
+      await sleep(1500);
+      nav.modeKey = null;     // forza il ricaricamento di sfoglia e preset
+    });
+    box.appendChild(b);
+  }
+
+  renderExtras();
+  renderPresetsActive();
+
+  // preset e sfoglia dipendono dalla sorgente: ricarica solo quando cambia
+  if (st.power && nav.modeKey !== st.mode) {
+    nav.modeKey = st.mode;
+    $('#presetsTitle').textContent = 'Preset' + (m ? ' · ' + m.label : '');
+    loadPresets().then(() => resetBrowser(kind));   // in sequenza: la radio non ama richieste parallele sul menu
+  }
+  if (!st.power) {
+    nav.modeKey = null;
+    $('#presets').innerHTML = '<div class="empty">Radio in standby</div>';
+    $('#bList').innerHTML = '<div class="b-msg">Radio in standby</div>';
+  }
+  if (kind === 'fm') {
+    renderTuner();
+    // nome RDS appena imparato dal backend: ricarica i preset per mostrarlo
+    const p = presetList.find(x => x.freq && x.freq === st.frequency);
+    const rds = (st.playName || '').trim();
+    if (p && p.label === p.name && rds && !/^[\d.,\s]*(MHz)?$/i.test(rds) && !nav.loading) loadPresets();
+  }
+}
+
+function paintRange(r) {
+  const p = (r.value - r.min) / ((r.max - r.min) || 1) * 100;
+  r.style.setProperty('--p', p + '%');
+}
+
+// --------------------------------------------------------------- preset
+let presetEditing = false;
+
+async function loadPresets() {
+  const box = $('#presets');
+  if (presetSrc === 'radio') box.innerHTML = '<div class="spinner"></div>';
+  try {
+    presetList = await api('/api/presets');
+    if (presetSrc === 'radio') drawPresets();
+  } catch (e) { box.innerHTML = ''; showErr(e); }
+}
+
+function drawPresets() {
+  const box = $('#presets');
+  box.innerHTML = '';
+  if (!presetList.length) { box.innerHTML = '<div class="empty">Nessun preset per questa sorgente</div>'; return; }
+  // fuori dalla modifica mostro solo gli slot occupati, più compatti
+  const list = presetEditing ? presetList : presetList.filter(p => p.name);
+  if (!list.length) { box.innerHTML = '<div class="empty">Nessun preset salvato. Usa “Modifica” per salvare la stazione in onda.</div>'; return; }
+  for (const p of list) {
+    const row = document.createElement('div');
+    row.className = 'preset' + (p.name ? '' : ' empty');
+    row.dataset.key = p.key;
+    const sub = p.name && p.label !== p.name ? `<small>${esc(p.freq ? (p.freq / 1000).toFixed(2).replace('.', ',') + ' MHz' : p.name)}</small>` : '';
+    row.innerHTML = `
+      <button class="p-main"><span class="n">${p.key + 1}</span><span class="nm">${p.name ? esc(p.freq && p.label === p.name ? fmt(p.freq) + ' MHz' : p.label) + sub : 'vuoto'}</span></button>
+      ${p.name ? `<button class="p-act" data-act="rename" title="Nome personalizzato">${icon('pencil')}</button>` : ''}
+      <button class="p-act" data-act="save" title="Salva qui la stazione in onda">${icon('save')}</button>`;
+    row.querySelector('.p-main').onclick = () => {
+      if (presetPicking) return savePreset(p);
+      if (!p.name || presetEditing) return;
+      run(async () => { await api('/api/preset', { key: p.key }); await sleep(1500); });
+    };
+    row.querySelectorAll('.p-act').forEach(b => b.onclick = () => b.dataset.act === 'rename' ? renamePreset(row, p) : savePreset(p));
+    box.appendChild(row);
+  }
+  renderPresetsActive();
+}
+
+function renamePreset(row, p) {
+  const nm = row.querySelector('.nm');
+  nm.innerHTML = '';
+  const inp = document.createElement('input');
+  inp.value = p.custom ? p.label : '';
+  inp.placeholder = p.label;
+  nm.appendChild(inp);
+  inp.focus();
+  let done = false;
+  const finish = async save => {
+    if (done) return; done = true;
+    if (save) {
+      try { await api('/api/preset/alias', { name: p.name, alias: inp.value.trim() }); }
+      catch (e) { showErr(e); }
+    }
+    loadPresets();
+  };
+  inp.onkeydown = e => { if (e.key === 'Enter') finish(true); if (e.key === 'Escape') finish(false); };
+  inp.onblur = () => finish(true);
+}
+
+async function savePreset(p) {
+  const cur = st?.playName || 'la stazione in onda';
+  const msg = `Salvare “${cur}” nello slot ${p.key + 1}?` + (p.name ? `\n\nSostituisce “${p.label}”.` : '');
+  if (!confirm(msg)) return;
+  try {
+    await api('/api/preset/save', { key: p.key });
+    if (presetPicking) setPresetMode(false);
+    await loadPresets();
+  } catch (e) { showErr(e); }
+}
+
+let presetPicking = false;
+function setPresetMode(editing, picking = false) {
+  presetEditing = editing; presetPicking = picking;
+  const card = document.querySelector('.presets');
+  card.classList.toggle('editing', editing);
+  card.classList.toggle('picking', picking);
+  $('#presetEdit').textContent = editing ? 'Fine' : 'Modifica';
+  $('#presetEdit').classList.toggle('hidden', picking);
+  if (picking) $('#pickText').textContent = `Dove salvo “${st?.playName || 'la stazione in onda'}”?`;
+  drawPresets();
+}
+$('#presetEdit').onclick = () => {
+  if (presetSrc === 'favs') {
+    presetEditing = !presetEditing;
+    $('#presetEdit').textContent = presetEditing ? 'Fine' : 'Modifica';
+    document.querySelector('.presets').classList.toggle('editing', presetEditing);
+    return drawFavs();
+  }
+  setPresetMode(!presetEditing);
+};
+$('#pickCancel').onclick = () => setPresetMode(false);
+$('#saveStation').onclick = () => {
+  if (st?.external) return toggleFav(st.external);
+  if (presetSrc !== 'radio') setPresetSrc('radio');
+  setPresetMode(true, true);
+  // su telefono passa alla scheda preset
+  const tab = document.querySelector('#tabbar button[data-tab=presets]');
+  if (getComputedStyle($('#tabbar')).display !== 'none') tab.click();
+  document.querySelector('.presets').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+};
+
+function renderPresetsActive() {
+  const cur = (st?.playName || '').trim().toLowerCase();
+  const fm = curKind() === 'fm';
+  document.querySelectorAll('.preset').forEach(row => {
+    const p = presetList.find(x => x.key === +row.dataset.key);
+    let on = false;
+    if (p && p.name) {
+      if (fm && p.freq) on = p.freq === st?.frequency;
+      else {
+        const n = p.name.toLowerCase();
+        on = !!cur && (n === cur || cur.startsWith(n) || n.startsWith(cur) || p.label.toLowerCase() === cur);
+      }
+    }
+    row.classList.toggle('active', on);
+  });
+}
+
+// ------------------------------------------------------------- sfoglia
+function resetBrowser(kind) {
+  if (kind === 'stream') {
+    $('#tuner').classList.add('hidden'); $('#bList').classList.remove('hidden');
+    $('#dabTools').classList.add('hidden'); $('#bSearch').classList.add('hidden');
+    $('#bBack').classList.add('hidden'); $('#bHome').classList.add('hidden');
+    $('#crumb').textContent = 'Stream da Scopri';
+    $('#bList').innerHTML = '<div class="b-msg">La radio sta suonando una stazione inviata da Scopri.<br>Usa la scheda Scopri o i Preferiti.</div>';
+    setPane('discover');
+    setPresetSrc('favs');
+    return;
+  }
+  setPane('browse');
+  const tuner = kind === 'fm', none = kind === 'aux' || kind === 'bt';
+  $('#tuner').classList.toggle('hidden', !tuner);
+  $('#bList').classList.toggle('hidden', tuner);
+  $('#bSearch').classList.add('hidden');
+  $('#dabTools').classList.toggle('hidden', kind !== 'dab');
+  $('#bBack').classList.toggle('hidden', tuner || none);
+  $('#bHome').classList.toggle('hidden', tuner || none);
+  nav.stack = []; nav.searchKey = null;
+  if (tuner) { $('#crumb').textContent = 'Sintonia FM'; renderTuner(); return; }
+  if (none) { $('#crumb').textContent = 'Sfoglia'; $('#bList').innerHTML = '<div class="b-msg">Nessun menu da sfogliare per questa sorgente</div>'; return; }
+  browse('/api/browse/home', {}, 'Menu');
+}
+
+async function browse(path, body, label, append = false) {
+  if (nav.loading) return;
+  nav.loading = true;
+  const list = $('#bList');
+  if (!append) list.innerHTML = '<div class="spinner"></div>';
+  try {
+    const res = await api(path, body);
+    if (label === '..') nav.stack.pop();
+    else if (label === 'Menu') nav.stack = ['Menu'];
+    else if (label) nav.stack.push(label);
+    nav.items = append ? nav.items.concat(res.items) : res.items;
+    nav.more = res.more;
+    drawList();
+  } catch (e) { if (!append) list.innerHTML = '<div class="b-msg">Menu non disponibile</div>'; showErr(e); }
+  finally { nav.loading = false; }
+}
+
+function drawList() {
+  const list = $('#bList');
+  const keepScroll = list.scrollTop;
+  $('#crumb').textContent = nav.stack.join(' › ') || 'Menu';
+  $('#bBack').disabled = nav.stack.length <= 1;
+  list.innerHTML = '';
+  if (!nav.items.length) { list.innerHTML = '<div class="b-msg">Nessuna voce</div>'; return; }
+  for (const it of nav.items) {
+    const b = document.createElement('button');
+    const kind = it.type === 1 ? 'play' : it.type === 2 ? 'search' : 'folder';
+    b.className = 'b-item ' + kind;
+    b.innerHTML = `<span class="ic">${icon(kind)}</span><span class="nm">${esc(it.name || '—')}</span>${kind === 'play' ? '' : icon('chev', 'i chev')}`;
+    b.onclick = () => {
+      if (kind === 'play') return run(async () => { await api('/api/browse/play', { key: it.key }); await sleep(2000); });
+      if (kind === 'search') {
+        nav.searchKey = it.key;
+        $('#bSearch').classList.remove('hidden');
+        $('#bTerm').placeholder = 'Cerca in ' + (it.name || 'stazioni') + '…';
+        $('#bTerm').focus();
+        return;
+      }
+      browse('/api/browse/open', { key: it.key }, it.name || '…');
+    };
+    list.appendChild(b);
+  }
+  if (nav.more) {
+    const more = document.createElement('button');
+    more.className = 'btn b-more';
+    more.textContent = 'Carica altri';
+    more.onclick = loadMore;
+    list.appendChild(more);
+  }
+  list.scrollTop = keepScroll;
+}
+
+function loadMore() {
+  if (!nav.more || nav.loading || !nav.items.length) return;
+  browse('/api/browse?start=' + nav.items[nav.items.length - 1].key, undefined, null, true);
+}
+$('#bList').addEventListener('scroll', e => {
+  const el = e.target;
+  if (el.scrollTop + el.clientHeight > el.scrollHeight - 200) loadMore();
+});
+
+$('#bBack').onclick = () => { $('#bSearch').classList.add('hidden'); browse('/api/browse/back', {}, '..'); };
+$('#bHome').onclick = () => { $('#bSearch').classList.add('hidden'); browse('/api/browse/home', {}, 'Menu'); };
+$('#bSearch').onsubmit = e => {
+  e.preventDefault();
+  const term = $('#bTerm').value.trim();
+  if (!term || nav.searchKey === null) return;
+  $('#bSearch').classList.add('hidden');
+  browse('/api/browse/search', { key: nav.searchKey, term }, `“${term}”`);
+};
+
+// ------------------------------------------------------------------ FM
+const fmt = khz => (khz / 1000).toFixed(2).replace('.', ',');
+function renderTuner() {
+  const r = st.fmRange, d = $('#dial');
+  d.min = r.lower; d.max = r.upper; d.step = r.step || 50;
+  if (st.frequency > 0 && !dragging) d.value = st.frequency;
+  paintRange(d);
+  $('#freq').textContent = st.frequency > 0 ? fmt(+d.value) : '—';
+}
+async function tune(khz) {
+  await run(async () => { await api('/api/frequency', { khz: Math.round(khz) }); await sleep(600); });
+}
+document.querySelectorAll('[data-step]').forEach(b => b.onclick = () => tune((st.frequency > 0 ? st.frequency : st.fmRange.lower) + +b.dataset.step));
+$('#dial').addEventListener('input', e => { dragging = true; paintRange(e.target); $('#freq').textContent = fmt(+e.target.value); });
+$('#dial').addEventListener('change', async e => { dragging = false; await tune(+e.target.value); });
+$('#freqForm').onsubmit = e => {
+  e.preventDefault();
+  const mhz = parseFloat($('#freqIn').value.replace(',', '.'));
+  if (!isNaN(mhz)) { tune(mhz * 1000); $('#freqIn').value = ''; }
+};
+
+// --------------------------------------------------------- sleep ed EQ
+function renderExtras() {
+  const remain = Math.round((st.sleep || 0) / 60);
+  const chips = $('#sleepChips');
+  chips.innerHTML = '';
+  for (const m of SLEEP_OPTS) {
+    const b = document.createElement('button');
+    b.className = 'chip' + ((m === 0 && !st.sleep) ? ' active' : '');
+    b.textContent = m === 0 ? 'Off' : m + '′';
+    b.onclick = () => run(() => api('/api/sleep', { minutes: m }));
+    chips.appendChild(b);
+  }
+  $('#sleepInfo').textContent = st.sleep ? `Si spegne tra ${remain || '<1'}′` : '';
+
+  const sel = $('#eqSel');
+  if (sel.options.length !== st.eqPresets.length) {
+    sel.innerHTML = st.eqPresets.map(p => `<option value="${p.key}">${esc(p.label)}</option>`).join('');
+  }
+  if (document.activeElement !== sel && st.eq != null) sel.value = st.eq;
+  renderEqCustom();
+}
+$('#eqSel').onchange = e => run(() => api('/api/eq', { key: +e.target.value }));
+
+// "Il mio EQ": bassi, alti e loudness regolabili dal pannello
+const isCustomEq = p => /\bmio\b|\bmy\b|personal|custom|utente/i.test(p?.label || '');
+let eqCustom = null, eqCustomFor = null;
+async function renderEqCustom() {
+  const box = $('#eqCustom');
+  const cur = st.eqPresets.find(p => p.key === st.eq);
+  if (!st.power || !isCustomEq(cur)) { box.hidden = true; eqCustomFor = null; return; }
+  if (eqCustomFor !== st.eq) {
+    eqCustomFor = st.eq;
+    try { eqCustom = await api('/api/eq/custom'); } catch { eqCustom = null; }
+    drawEqCustom();
+  }
+  box.hidden = !eqCustom || (!eqCustom.bands.length && eqCustom.loudness == null);
+}
+function drawEqCustom() {
+  if (!eqCustom) return;
+  const wrap = $('#eqBands');
+  wrap.innerHTML = '';
+  for (const b of eqCustom.bands) {
+    const row = document.createElement('div');
+    row.className = 'eqc-row';
+    row.innerHTML = `<span>${esc(b.label)}</span><button class="step-btn" type="button" data-d="-1" aria-label="${esc(b.label)} −1">−</button><input type="range" min="${b.min}" max="${b.max}" step="1" value="${b.value}" aria-label="${esc(b.label)}"><button class="step-btn" type="button" data-d="1" aria-label="${esc(b.label)} +1">+</button><output></output>`;
+    const r = row.querySelector('input'), o = row.querySelector('output');
+    const [down, up] = row.querySelectorAll('.step-btn');
+    const paint = () => {
+      const v = +r.value; o.textContent = (v > 0 ? '+' : '') + v;
+      r.style.setProperty('--p', ((v - b.min) / (b.max - b.min) * 100) + '%');
+      down.disabled = v <= b.min; up.disabled = v >= b.max;
+    };
+    const send = async () => {
+      try { eqCustom = await api('/api/eq/custom', { band: b.key, value: +r.value }); } catch (e) { showErr(e); }
+    };
+    paint();
+    r.oninput = paint;
+    r.onchange = send;
+    let t = null;
+    for (const btn of [down, up]) btn.onclick = () => {   // passo di 1, un solo invio se clicchi più volte di fila
+      r.value = Math.max(b.min, Math.min(b.max, +r.value + +btn.dataset.d));
+      paint();
+      clearTimeout(t); t = setTimeout(send, 300);
+    };
+    wrap.appendChild(row);
+  }
+  const loud = $('#eqLoud');
+  loud.parentElement.hidden = eqCustom.loudness == null;
+  loud.checked = !!eqCustom.loudness;
+}
+$('#eqLoud').onchange = async e => {
+  try { eqCustom = await api('/api/eq/custom', { loudness: e.target.checked }); } catch (err) { showErr(err); }
+};
+
+// ------------------------------------------------------- comandi player
+$('#power').onclick = () => run(async () => {
+  const on = !st?.power;
+  await api('/api/power', { on });
+  if (on) await sleep(2500);
+});
+$('#mute').onclick = () => run(() => api('/api/mute', { on: !st?.mute }));
+let lastPresetKey = null;
+$('#playPause').onclick = () => {
+  const kind = curKind();
+  if (kind === 'ir' || kind === 'dab') {
+    if (st.stopped) {
+      osd('▶ Riprendo');
+      return run(async () => { await api('/api/resume', { preset: lastPresetKey }); await sleep(1500); });
+    }
+    const act = document.querySelector('.preset.active');
+    lastPresetKey = act ? +act.dataset.key : null;
+    osd('■ Stop');
+    return run(async () => {
+      const r = await api('/api/stop', {});
+      if (r.how === 'mute') osd('■ Stop (audio disattivato: la radio non accetta lo stop)');
+    });
+  }
+  run(() => api('/api/control', { action: st?.playStatus === 2 ? 'pause' : 'play' }));
+};
+$('#prev').onclick = () => curKind() === 'fm' ? fmSeek(-1) : run(async () => { await api('/api/control', { action: 'prev' }); await sleep(1200); });
+$('#next').onclick = () => curKind() === 'fm' ? fmSeek(1) : run(async () => { await api('/api/control', { action: 'next' }); await sleep(1200); });
+
+const vol = $('#volume');
+$('#volDown').onclick = () => nudgeVolume(-1);
+$('#volUp').onclick = () => nudgeVolume(1);
+vol.addEventListener('input', () => { dragging = true; paintRange(vol); $('#volLabel').textContent = `${vol.value}/${vol.max}`; });
+vol.addEventListener('change', () => run(async () => { try { await api('/api/volume', { value: +vol.value }); } finally { dragging = false; } }));
+
+// tab (mobile)
+$('#tabbar').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  $('#app').dataset.tab = b.dataset.tab;
+  document.querySelectorAll('#tabbar button').forEach(x => x.classList.toggle('active', x === b));
+};
+
+// --------------------------------------------------------- impostazioni
+const dlg = $('#settings');
+async function loadConfig() {
+  $('#cfgStatus').textContent = 'Stato: verifico…';
+  try {
+    const c = await api('/api/config');
+    $('#cfgIp').value = c.ip; $('#cfgPin').value = c.pin;
+    setAI(!!c.ai);
+    $('#cfgStatus').textContent = c.connected ? `Stato: ✅ connessa (${c.name})` : 'Stato: ❌ non raggiungibile';
+    $('#cfgLast').textContent = 'Ultima ricerca: ' + (c.lastDiscovery ? new Date(c.lastDiscovery * 1000).toLocaleString('it-IT') : 'mai');
+  } catch (e) { showErr(e); }
+}
+async function applyConfig(ip, pin) {
+  const btn = $('#saveCfg');
+  btn.disabled = true; btn.textContent = 'Provo…';
+  try {
+    await api('/api/config', { ip, pin });
+    dlg.close();
+    nav.modeKey = null;
+    await loadState();
+  } catch (e) { showErr(e); }
+  finally { btn.disabled = false; btn.textContent = 'Salva e prova'; if (dlg.open) loadConfig(); }
+}
+$('#gear').onclick = () => { $('#foundList').innerHTML = ''; dlg.showModal(); loadConfig(); };
+$('#closeSettings').onclick = () => dlg.close();
+$('#saveCfg').onclick = () => applyConfig($('#cfgIp').value.trim(), $('#cfgPin').value.trim() || '1234');
+$('#discoverBtn').onclick = async () => {
+  const btn = $('#discoverBtn'), box = $('#foundList');
+  btn.disabled = true;
+  box.innerHTML = '<div class="spinner"></div>';
+  try {
+    const list = await api('/api/discover');
+    box.innerHTML = list.length ? '' : '<p class="meta">Nessuna radio trovata (controlla il PIN)</p>';
+    for (const r of list) {
+      const row = document.createElement('div');
+      row.className = 'found';
+      row.innerHTML = `<div>${esc(r.name || 'Radio')}<small>${esc(r.ip)}</small></div>`;
+      const b = document.createElement('button');
+      b.className = 'btn' + (r.current ? '' : ' primary');
+      b.textContent = r.current ? 'In uso' : 'Usa questa';
+      b.disabled = r.current;
+      b.onclick = () => applyConfig(r.ip, $('#cfgPin').value.trim() || '1234');
+      row.appendChild(b);
+      box.appendChild(row);
+    }
+  } catch (e) { box.innerHTML = ''; showErr(e); }
+  finally { btn.disabled = false; loadConfig(); }
+};
+
+// ---------------------------------------------------------------- tema
+// Preferenza salvata nel browser (ogni dispositivo ha la sua)
+function getTheme() { try { return localStorage.getItem('rr-theme') || 'auto'; } catch { return 'auto'; } }
+function setTheme(t) {
+  if (t === 'auto') delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = t;
+  try { localStorage.setItem('rr-theme', t); } catch {}
+  document.querySelectorAll('#themeSeg button').forEach(b => b.classList.toggle('active', b.dataset.theme === t));
+  const dark = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.querySelector('meta[name=theme-color]').content = dark ? '#0E2637' : '#1B5C7A';
+}
+$('#themeSeg').onclick = e => { const b = e.target.closest('button'); if (b) setTheme(b.dataset.theme); };
+setTheme(getTheme());
+
+// ------------------------------------------------------------- tastiera
+function osd(text) {
+  const o = $('#osd');
+  o.textContent = text;
+  o.classList.add('show');
+  clearTimeout(osd.t);
+  osd.t = setTimeout(() => o.classList.remove('show'), 1200);
+}
+
+// Volume: aggiorno subito la UI e invio un solo comando quando smetti di premere
+let volPending = null, volTimer = null;
+function nudgeVolume(d) {
+  if (!st?.power) return;
+  const v = Math.max(0, Math.min(st.volumeMax, (volPending ?? st.volume) + d));
+  volPending = v;
+  dragging = true;
+  const r = $('#volume'); r.value = v; paintRange(r);
+  $('#volLabel').textContent = `${v}/${st.volumeMax}`;
+  osd(st.mute ? `🔇 ${v}/${st.volumeMax} · muto attivo` : `🔊 ${v}/${st.volumeMax}`);
+  clearTimeout(volTimer);
+  volTimer = setTimeout(async () => {
+    const val = volPending; volPending = null;
+    try { await api('/api/volume', { value: val }); st.volume = val; }
+    catch (e) { showErr(e); }
+    finally { dragging = false; }
+  }, 250);
+}
+
+// Preset precedente/successivo tra gli slot occupati
+function stepPreset(d) {
+  const used = presetList.filter(p => p.name);
+  if (!used.length) return;
+  const active = document.querySelector('.preset.active');
+  const i = active ? used.findIndex(p => p.key === +active.dataset.key) : -1;
+  const next = used[(i + d + used.length) % used.length];
+  osd(`${next.key + 1} · ${next.label}`);
+  run(async () => { await api('/api/preset', { key: next.key }); await sleep(1500); });
+}
+
+document.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || e.repeat && /Arrow(Left|Right)/.test(e.key)) return;
+  if ($('#settings').open || e.target.closest('input, select, textarea, [contenteditable]')) return;
+  if (!st?.power) return;
+  const kind = curKind();
+  switch (e.key) {
+    case 'ArrowUp':   e.preventDefault(); nudgeVolume(e.shiftKey ? 3 : 1); break;
+    case 'ArrowDown': e.preventDefault(); nudgeVolume(e.shiftKey ? -3 : -1); break;
+    case 'ArrowLeft': case 'ArrowRight': {
+      e.preventDefault();
+      const dir = e.key === 'ArrowRight' ? 1 : -1;
+      if (kind === 'fm' && e.shiftKey) {
+        const base = st.frequency > 0 ? st.frequency : st.fmRange.lower;
+        osd(`${fmt(base + dir * (st.fmRange.step || 50))} MHz`);
+        tune(base + dir * (st.fmRange.step || 50));
+      } else if (kind === 'fm') {
+        fmSeek(dir);
+      } else if (kind === 'track' || kind === 'bt') {
+        osd(dir > 0 ? 'Brano ⏭' : '⏮ Brano');
+        run(async () => { await api('/api/control', { action: dir > 0 ? 'next' : 'prev' }); await sleep(1500); });
+      } else if (kind === 'stream') favStep(dir);
+      else if (kind === 'dab') dabStep(dir);
+      else if (kind === 'ir') stepPreset(dir);
+      break;
+    }
+    case 'v': case 'V':
+      e.preventDefault(); listen(); break;
+    case 'm': case 'M':
+      e.preventDefault();
+      osd(st.mute ? '🔊 Audio attivo' : '🔇 Muto');
+      run(() => api('/api/mute', { on: !st.mute }));
+      break;
+  }
+});
+
+// ------------------------------------------------------------- FM scan
+let seeking = false;
+// Il valore della radio è inverso (51 = pulito, 70 = disturbato): lo converto in qualità 0–100%.
+// 40 o meno → 100%, 90 o più → 0%. La soglia si imposta in qualità e la invio come valore grezzo.
+const quality = raw => raw > 0 ? Math.max(0, Math.min(100, Math.round((90 - raw) / 50 * 100))) : 0;
+const qualityToRaw = q => Math.round(90 - q * 0.5);
+function getThr() { try { return +(localStorage.getItem('rr-fm-q') ?? 60); } catch { return 60; } }
+function paintSignal(sig) {
+  const q = quality(sig.signal), thr = getThr();
+  $('#sigBar').style.width = q + '%';
+  $('#sigBar').classList.toggle('ok', q >= thr || sig.rds);
+  $('#sigVal').textContent = sig.signal > 0 ? q + '%' : '—';
+  $('#sigVal').title = 'Valore grezzo radio: ' + (sig.signal ?? '—');
+  $('#rdsBadge').classList.toggle('hidden', !sig.rds);
+}
+function paintThr() {
+  const t = getThr();
+  $('#thr').value = t; paintRange($('#thr'));
+  $('#thrVal').textContent = t + '%';
+  $('#sigMark').style.left = `calc(${t}% - 1px)`;
+}
+$('#thr').addEventListener('input', e => {
+  try { localStorage.setItem('rr-fm-q', e.target.value); } catch {}
+  paintThr();
+});
+paintThr();
+
+async function fmSeek(dir) {
+  if (seeking) return;
+  seeking = true;
+  const msg = $('#seekMsg');
+  osd(dir > 0 ? 'Ricerca ▶▶' : '◀◀ Ricerca');
+  msg.textContent = 'Ricerca in corso…';
+  try {
+    const r = await api('/api/fm/seek', { dir, max_signal: qualityToRaw(getThr()) });
+    paintSignal(r);
+    const where = r.khz > 0 ? fmt(r.khz) + ' MHz' : '';
+    const txt = r.found
+      ? `${where} · segnale ${quality(r.signal)}%${r.rds ? ' · RDS' : ''}`
+      : `Nessuna stazione sopra soglia (${r.hops} tentativi)`;
+    osd(txt); msg.textContent = txt;
+  } catch (e) { showErr(e); msg.textContent = ''; }
+  finally { seeking = false; await loadState(); }
+}
+
+// Segnale aggiornato spesso solo quando il sintonizzatore FM è visibile
+setInterval(async () => {
+  if (seeking || document.visibilityState !== 'visible' || !st?.power || curKind() !== 'fm') return;
+  if ($('#tuner').offsetParent === null) return;
+  try { paintSignal(await api('/api/fm/signal')); } catch {}
+}, 1500);
+
+// ------------------------------------------------------------------- DAB
+let dabBusy = false;
+async function dabStep(dir) {
+  if (dabBusy) return;
+  dabBusy = true;
+  osd(dir > 0 ? 'Stazione ▶▶' : '◀◀ Stazione');
+  try {
+    const r = await api('/api/dab/step', { dir });
+    osd('📻 ' + r.name);
+    await sleep(1500);
+  } catch (e) { showErr(e); }
+  finally { dabBusy = false; nav.stack = []; await loadState(); resetBrowser('dab'); }
+}
+
+$('#dabScan').onclick = async () => {
+  if (!confirm('Avviare la scansione DAB completa?\n\nDura 1–2 minuti e interrompe l’ascolto. Le stazioni trovate vengono aggiunte alla lista.')) return;
+  const msg = $('#dabMsg'), btns = [$('#dabScan'), $('#dabPrune')];
+  btns.forEach(b => b.disabled = true);
+  try {
+    await api('/api/dab/scan', {});
+    const t0 = Date.now();
+    await sleep(3000);
+    while (Date.now() - t0 < 240000) {
+      msg.textContent = `Scansione in corso… ${Math.round((Date.now() - t0) / 1000)} s`;
+      const s = await api('/api/dab/scan');
+      if (!s.scanning) break;
+      await sleep(2000);
+    }
+    msg.textContent = 'Scansione completata';
+  } catch (e) { showErr(e); msg.textContent = ''; }
+  finally {
+    btns.forEach(b => b.disabled = false);
+    setTimeout(() => msg.textContent = '', 4000);
+    resetBrowser('dab');
+  }
+};
+
+$('#dabPrune').onclick = async () => {
+  if (!confirm('Rimuovere dalla lista le stazioni DAB che la radio non riceve più?')) return;
+  const msg = $('#dabMsg');
+  msg.textContent = 'Pulizia in corso…';
+  try { await api('/api/dab/prune', {}); msg.textContent = 'Lista ripulita'; }
+  catch (e) { showErr(e); msg.textContent = ''; }
+  finally { setTimeout(() => msg.textContent = '', 4000); resetBrowser('dab'); }
+};
+
+// -------------------------------------------------------------- versione
+loadFavs();
+fetch('/api/config').then(r => r.ok ? r.json() : null).then(c => setAI(!!c?.ai)).catch(() => setAI(false));
+fetch('/api/version').then(r => r.ok ? r.json() : null).then(v => {
+  if (v) $('#appVer').textContent = `v${v.version} · ${v.date.split('-').reverse().join('/')}`;
+}).catch(() => {});
+
+// ------------------------------------------------------------ Scopri
+const GENRES = [['Jazz','jazz'],['Rock','rock'],['Pop','pop'],['Notizie','news'],['Classica','classical'],
+  ['Lounge','lounge'],['Chillout','chillout'],['Anni 80','80s'],['Italiane','italian'],['Blues','blues'],['Elettronica','electronic'],['Ambient','ambient']];
+let favs = [], aiOn = false, lastResults = [];
+
+const flag = cc => cc && cc.length === 2 ? String.fromCodePoint(...[...cc.toUpperCase()].map(c => 127397 + c.charCodeAt(0))) : '';
+const stationMeta = (s, br = true) => [ [flag(s.cc), s.cc].filter(Boolean).join(' '), (s.tags || []).slice(0, 3).join(', '),
+  [s.codec, br && s.bitrate ? s.bitrate + ' kbps' : ''].filter(Boolean).join(' ') ].filter(Boolean).join(' · ');
+const brBadge = b => b ? `<span class="br ${b >= 192 ? 'hi' : b >= 128 ? 'mid' : ''}" title="Bitrate dichiarato">${b} kbps</span>` : '';
+
+function setPane(p) {
+  $('#paneBrowse').classList.toggle('hidden', p !== 'browse');
+  $('#paneDiscover').classList.toggle('hidden', p !== 'discover');
+  document.querySelectorAll('#bTabs button').forEach(b => b.classList.toggle('active', b.dataset.pane === p));
+}
+$('#bTabs').onclick = e => { const b = e.target.closest('button'); if (b) setPane(b.dataset.pane); };
+
+function stationRow(s, opts = {}) {
+  const row = document.createElement('div');
+  row.className = 'st-row' + (opts.cls ? ' ' + opts.cls : '') + (st?.external?.uuid === s.uuid ? ' on' : '');
+  row.dataset.uuid = s.uuid;
+  const isFav = favs.some(f => f.uuid === s.uuid);
+  row.innerHTML = `
+    <div class="st-logo">${s.favicon ? `<img src="${esc(s.favicon)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : icon('radio')}</div>
+    <div class="st-info"><b>${esc(s.name)}</b><small>${esc(stationMeta(s, false))}${brBadge(s.bitrate)}</small></div>
+    ${opts.edit ? `<button class="st-btn p-act" data-a="up" title="Su">${icon('up')}</button><button class="st-btn p-act" data-a="down" title="Giù">${icon('down')}</button><button class="st-btn p-act" data-a="del" title="Elimina">${icon('trash')}</button>` : ''}
+    <button class="st-btn fav ${isFav ? 'on' : ''}" data-a="fav" title="${isFav ? 'Togli dai preferiti' : 'Aggiungi ai preferiti'}">${icon(isFav ? 'heart-f' : 'heart')}</button>
+    <button class="st-btn play" data-a="play" title="Ascolta">${icon('play')}</button>`;
+  const im = row.querySelector('img');
+  if (im) im.onerror = () => { im.parentNode.innerHTML = icon('radio'); };
+  row.onclick = e => {
+    const a = e.target.closest('[data-a]')?.dataset.a;
+    if (a === 'play' || (!a && !opts.edit)) return playStation(s);
+    if (a === 'fav') return toggleFav(s);
+    if (a && opts.onAct) opts.onAct(a, s);
+  };
+  return row;
+}
+
+async function playStation(s) {
+  osd('📻 ' + s.name);
+  try { await api('/api/stations/play', s); }
+  catch (e) { return showErr(e); }
+  await sleep(2500);
+  nav.modeKey = null;
+  await loadState();
+  if (lastResults.length) drawResults();
+  if (presetSrc === 'favs') drawFavs();
+}
+
+let minBr = 0, lastParams = null;
+try { minBr = +localStorage.getItem('rr-minbr') || 0; } catch {}
+$('#dBr').value = String(minBr);
+$('#brSel').classList.toggle('on', minBr > 0);
+$('#dBr').onchange = () => {
+  minBr = +$('#dBr').value;
+  try { localStorage.setItem('rr-minbr', minBr); } catch {}
+  $('#brSel').classList.toggle('on', minBr > 0);
+  if (lastParams) searchStations(lastParams);
+};
+
+async function searchStations(params) {
+  lastParams = params;
+  const list = $('#dList');
+  list.innerHTML = '<div class="spinner"></div>';
+  $('#dNote').textContent = params.q && aiOn && $('#dAI').checked ? '✨ L’AI sta interpretando la richiesta…' : '';
+  try {
+    const qs = new URLSearchParams({ ai: aiOn && $('#dAI').checked ? 'true' : 'false', min_br: minBr, ...params });
+    const r = await api('/api/stations/search?' + qs);
+    lastResults = r.stations;
+    $('#dNote').textContent = r.note || (r.stations.length ? `${r.stations.length} stazioni trovate${minBr ? ` (≥ ${minBr} kbps)` : ''}` : '');
+    drawResults();
+  } catch (e) { list.innerHTML = ''; $('#dNote').textContent = ''; showErr(e); }
+}
+
+function drawResults() {
+  const list = $('#dList');
+  list.innerHTML = '';
+  if (!lastResults.length) { list.innerHTML = `<div class="b-msg">Nessuna stazione trovata. Prova con altre parole${minBr ? ' o abbassa la qualità minima' : ''}.</div>`; return; }
+  for (const s of lastResults) list.appendChild(stationRow(s));
+}
+
+$('#dForm').onsubmit = e => {
+  e.preventDefault();
+  const q = $('#dQ').value.trim();
+  if (q) searchStations({ q });
+};
+$('#dGenres').innerHTML = GENRES.map(([l, t]) => `<button class="chip" data-tag="${t}">${l}</button>`).join('');
+$('#dGenres').onclick = e => {
+  const b = e.target.closest('[data-tag]'); if (!b) return;
+  document.querySelectorAll('#dGenres .chip').forEach(c => c.classList.toggle('active', c === b));
+  searchStations({ tag: b.dataset.tag });
+};
+$('#dAI').onchange = () => $('#aiTog').classList.toggle('off', !$('#dAI').checked);
+
+// ------------------------------------------------------------ Preferiti
+let presetSrc = 'radio';
+function setPresetSrc(src) {
+  presetSrc = src;
+  document.querySelectorAll('#pSeg button').forEach(b => b.classList.toggle('active', b.dataset.src === src));
+  $('#saveStation').disabled = false;
+  if (presetPicking) setPresetMode(false);
+  src === 'favs' ? drawFavs() : drawPresets();
+}
+$('#pSeg').onclick = e => { const b = e.target.closest('button'); if (b) setPresetSrc(b.dataset.src); };
+
+async function loadFavs() {
+  try { favs = await api('/api/favorites'); } catch { favs = []; }
+  if (presetSrc === 'favs') drawFavs();
+}
+
+function drawFavs() {
+  const box = $('#presets');
+  box.innerHTML = '';
+  if (!favs.length) {
+    box.innerHTML = '<div class="empty">Nessun preferito. Cercane uno in <b>Scopri</b> e tocca ♡.</div>';
+    return;
+  }
+  favs.forEach(f => box.appendChild(stationRow(f, { cls: 'fav-row', edit: presetEditing, onAct: favAction })));
+}
+
+async function favAction(a, s) {
+  const i = favs.findIndex(f => f.uuid === s.uuid);
+  if (a === 'del') {
+    if (!confirm(`Togliere “${s.name}” dai preferiti?`)) return;
+    favs = await api('/api/favorites/' + encodeURIComponent(s.uuid), undefined, 'DELETE');
+  } else {
+    const j = a === 'up' ? i - 1 : i + 1;
+    if (j < 0 || j >= favs.length) return;
+    [favs[i], favs[j]] = [favs[j], favs[i]];
+    favs = await api('/api/favorites/order', { uuids: favs.map(f => f.uuid) });
+  }
+  drawFavs();
+}
+
+async function toggleFav(s) {
+  try {
+    if (favs.some(f => f.uuid === s.uuid)) {
+      favs = await api('/api/favorites/' + encodeURIComponent(s.uuid), undefined, 'DELETE');
+      osd('♡ Tolto dai preferiti');
+    } else {
+      const { uuid, name, url, favicon, tags, country, cc, codec, homepage, bitrate, votes, clicks, https } = s;
+      favs = await api('/api/favorites', { uuid, name, url, favicon, tags, country, cc, codec, homepage, bitrate, votes, clicks, https });
+      osd('♥ Aggiunto ai preferiti');
+    }
+  } catch (e) { return showErr(e); }
+  if (presetSrc === 'favs') drawFavs();
+  if (lastResults.length) drawResults();
+  render();
+}
+
+function favStep(dir) {
+  if (!favs.length) return;
+  const i = favs.findIndex(f => f.uuid === st?.external?.uuid);
+  playStation(favs[(i + dir + favs.length) % favs.length]);
+}
+
+// ------------------------------------------------------------ chiave API
+$('#saveAI').onclick = async () => {
+  const b = $('#saveAI');
+  b.disabled = true; b.textContent = 'Verifico…';
+  try {
+    const r = await api('/api/config/ai', { key: $('#aiKey').value.trim() });
+    $('#aiKey').value = '';
+    setAI(r.ai);
+  } catch (e) { showErr(e); }
+  finally { b.disabled = false; b.textContent = 'Salva chiave'; }
+};
+function setAI(on) {
+  aiOn = on;
+  $('#aiStatus').textContent = on ? '✅ Chiave configurata: la ricerca usa Claude.' : 'Nessuna chiave: la ricerca funziona senza AI (parole chiave e generi).';
+  $('#aiTog').classList.toggle('hidden', !on);
+  updateMic();
+}
+
+// ------------------------------------------------------- brano in onda
+// "Artista - Titolo" dal testo della stazione (RDS/DLS) o dai metadati dello stream
+function parseTrack() {
+  if (!st?.power) return null;
+  if (st.artist && st.playText && !st.external) return { artist: st.artist, title: st.playText };
+  const t = (st.external ? st.external.title : st.playText) || '';
+  if (/https?:\/\//.test(t)) return null;
+  const m = t.match(/^\s*(.{2,80}?)\s+[-–—]\s+(.{2,100}?)\s*$/);
+  return m ? { artist: m[1], title: m[2] } : null;
+}
+function trackLinksHTML(tr) {
+  const q = encodeURIComponent(`${tr.artist} ${tr.title}`);
+  return `<a href="https://genius.com/search?q=${q}" target="_blank" rel="noopener" title="Testo su Genius">📝 Testo</a>
+    <a href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener">Spotify</a>
+    <a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">YouTube</a>`;
+}
+function renderTrackLinks() {
+  const tr = parseTrack(), box = $('#trackLinks');
+  box.classList.toggle('hidden', !tr);
+  const key = tr ? tr.artist + '|' + tr.title : '';
+  if (tr && box.dataset.k !== key) { box.innerHTML = trackLinksHTML(tr); box.dataset.k = key; }
+}
+
+// --------------------------------------------------------- comandi vocali
+// Web Speech API di Chrome: funziona solo in contesto sicuro (localhost o https)
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null;
+function micAvailable() { return !!SR && window.isSecureContext && aiOn; }
+function updateMic() { $('#mic').classList.toggle('hidden', !micAvailable()); }
+function showCommandList(l) {
+  // risultati di "lista di radio…" (comando vocale) → scheda Scopri, senza far partire nulla
+  setPane('discover');
+  const tab = document.querySelector('#tabbar button[data-tab=browse]');
+  if (tab && getComputedStyle($('#tabbar')).display !== 'none') tab.click();
+  $('#dQ').value = l.query || '';
+  lastParams = { q: l.query || '' };
+  lastResults = l.stations || [];
+  $('#dNote').textContent = l.note || (lastResults.length ? `${lastResults.length} stazioni trovate` : '');
+  drawResults();
+  $('#paneDiscover').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+async function sendCommand(text) {
+  let list = null;
+  osd('🎤 “' + text + '”');
+  try {
+    const r = await api('/api/command', { text });
+    osd(r.reply);
+    list = r.list;
+    showErr.t && clearTimeout(showErr.t);
+    if (r.errors?.length) showErr(new Error(r.errors.join(' · ')));
+  } catch (e) { showErr(e); }
+  if (list) { await loadState(); showCommandList(list); return; }   // lista: niente reset del browser
+  nav.modeKey = null;
+  await sleep(1500);
+  await loadState();
+}
+function listen() {
+  if (!micAvailable()) return;
+  if (rec) { rec.stop(); return; }
+  rec = new SR();
+  rec.lang = 'it-IT'; rec.interimResults = true; rec.maxAlternatives = 1;
+  let finalText = '';
+  $('#mic').classList.add('listening');
+  osd('🎤 Ti ascolto…');
+  rec.onresult = e => {
+    const t = [...e.results].map(r => r[0].transcript).join(' ');
+    osd('🎤 ' + t);
+    if (e.results[e.results.length - 1].isFinal) finalText = t;
+  };
+  rec.onerror = e => { if (e.error !== 'no-speech' && e.error !== 'aborted') showErr(new Error('Microfono: ' + e.error)); };
+  rec.onend = () => { $('#mic').classList.remove('listening'); rec = null; if (finalText.trim()) sendCommand(finalText.trim()); };
+  rec.start();
+}
+$('#mic').onclick = listen;
+
+// ------------------------------------------------------------ mini player
+$('#openMini').onclick = async () => {
+  // finestra sempre in primo piano (Document Picture-in-Picture), se il browser la supporta
+  if (window.documentPictureInPicture && window.isSecureContext) {
+    try {
+      const pip = await documentPictureInPicture.requestWindow({ width: 520, height: 64 });
+      const d = pip.document;
+      d.title = 'Radio Remote';
+      // senza un'altezza esplicita su html/body l'iframe resta alto 150 px (bug 5.4.1)
+      d.documentElement.style.cssText = 'height:100%;margin:0';
+      d.body.style.cssText = 'height:100%;margin:0;overflow:hidden;background:' + getComputedStyle(document.body).backgroundColor;
+      const f = d.createElement('iframe');
+      f.src = '/mini?strip=1';
+      f.style.cssText = 'border:0;width:100%;height:100%;display:block';
+      d.body.appendChild(f);
+      return;
+    } catch {}
+  }
+  window.open('/mini?strip=1', 'rr-mini', 'popup,width=520,height=64');
+};
+
+
+// --------------------------------------------------------- radiogiornale / telefonate / sito
+const DAYS = ['L', 'M', 'M', 'G', 'V', 'S', 'D'];
+function dayChips(box, sel) {
+  box.innerHTML = DAYS.map((d, i) => `<button type="button" class="chip${sel.includes(i) ? ' active' : ''}" data-d="${i}" title="${['lunedì','martedì','mercoledì','giovedì','venerdì','sabato','domenica'][i]}">${d}</button>`).join('');
+  box.onclick = e => { const b = e.target.closest('[data-d]'); if (b) b.classList.toggle('active'); };
+}
+const chosenDays = box => [...box.querySelectorAll('.chip.active')].map(b => +b.dataset.d);
+const ago = t => { if (!t) return 'mai'; const m = Math.round((Date.now() / 1000 - t) / 60); return m < 1 ? 'adesso' : m < 60 ? `${m} min fa` : new Date(t * 1000).toLocaleString('it-IT', { weekday: 'short', hour: '2-digit', minute: '2-digit' }); };
+
+let briefCfg = null;
+async function loadBrief() {
+  try {
+    const r = await api('/api/brief/config');
+    const c = briefCfg = r.config;
+    $('#bOn').checked = c.enabled; $('#bTime').value = c.time; dayChips($('#bDays'), c.days);
+    $('#bTrigger').value = c.trigger || 'power_on'; $('#bWindow').value = c.window_end || '12:00'; $('#bPrepare').value = c.prepare || '06:00';
+    briefTriggerUI();
+    const voices = r.voices.length ? r.voices : [c.voice];
+    $('#bVoice').innerHTML = voices.map(v => `<option${v === c.voice ? ' selected' : ''}>${esc(v)}</option>`).join('');
+    $('#bVol').value = c.volume;
+    $('#bWeather').checked = c.weather; $('#bAgenda').checked = c.agenda; $('#bNews').checked = c.news; $('#bFun').checked = c.fun;
+    $('#bPlace').value = c.place;
+    $('#bIcal').value = ''; $('#bIcal').placeholder = c.has_ical ? `Collegata (${c.ical_hint}) – incolla per sostituire` : 'Indirizzo segreto iCal (https://…)';
+    $('#bIcalClear').hidden = !c.has_ical;
+    $('#bAgendaMode').value = c.agenda_mode === 'full' ? 'full' : 'summary';
+    $('#bFeeds').value = (c.feeds || []).join('\n'); $('#bMax').value = String(c.max_news);
+    $('#bExclude').value = (c.exclude || []).join(', ');
+    $('#bHead').value = c.headlines || '';
+    $('#bLength').value = c.length || 'medium'; $('#bSting').value = c.sting || 'swoosh';
+    const rates = [140, 165, 175, 185, 205]; $('#bRate').value = String(rates.reduce((a, b) => Math.abs(b - (c.rate || 165)) < Math.abs(a - (c.rate || 165)) ? b : a));
+    await fillAfter(c.after);
+    $('#briefBadge').textContent = !c.enabled ? 'spento' : c.trigger === 'schedule' ? `${c.days.map(d => DAYS[d]).join('')} alle ${c.time}` : `${c.days.map(d => DAYS[d]).join('')} alla prima accensione`;
+    if (!r.ai) $('#bStatus').textContent = 'Senza chiave AI il testo è un riepilogo semplice, senza la "regia" di Claude.';
+    briefStatus();
+  } catch (e) { showErr(e); }
+}
+async function fillAfter(after) {
+  const opts = ['<option value="">Dopo: torna a quello che suonava prima</option>'];
+  try {
+    const pre = st?.power && !st.external ? await api('/api/presets') : [];
+    const mlabel = st?.modes?.find(m => m.key === st.mode)?.label || '';
+    pre.filter(p => p.name).forEach(p => opts.push(`<option value='${esc(JSON.stringify({ type: 'preset', mode: st.mode, key: p.key, label: `${mlabel} · ${p.label}` }))}'>Dopo: ${esc(mlabel)} · ${p.key + 1}. ${esc(p.label)}</option>`));
+  } catch {}
+  (favs || []).forEach(f => opts.push(`<option value='${esc(JSON.stringify({ type: 'fav', uuid: f.uuid, label: '♥ ' + f.name }))}'>Dopo: ♥ ${esc(f.name)}</option>`));
+  if (after && !opts.some(o => o.includes(esc(JSON.stringify(after))))) opts.splice(1, 0, `<option value='${esc(JSON.stringify(after))}'>Dopo: ${esc(after.label || 'scelta salvata')}</option>`);
+  $('#bAfter').innerHTML = opts.join('');
+  $('#bAfter').value = after ? JSON.stringify(after) : '';
+}
+async function saveBrief(quiet) {
+  const body = {
+    enabled: $('#bOn').checked, time: $('#bTime').value || '07:30', days: chosenDays($('#bDays')), voice: $('#bVoice').value,
+    trigger: $('#bTrigger').value, window_end: $('#bWindow').value || '12:00', prepare: $('#bPrepare').value || '06:00',
+    volume: +$('#bVol').value || 0, weather: $('#bWeather').checked, agenda: $('#bAgenda').checked, news: $('#bNews').checked,
+    fun: $('#bFun').checked, place: $('#bPlace').value.trim(), agenda_mode: $('#bAgendaMode').value,
+    feeds: $('#bFeeds').value.split('\n').map(x => x.trim()).filter(Boolean), max_news: +$('#bMax').value,
+    exclude: $('#bExclude').value.split(',').map(x => x.trim()).filter(Boolean), headlines: $('#bHead').value.trim(),
+    length: $('#bLength').value, rate: +$('#bRate').value, sting: $('#bSting').value,
+  };
+  if ($('#bAfter').value) body.after = JSON.parse($('#bAfter').value); else body.clear_after = true;
+  if ($('#bIcal').value.trim()) body.ical = $('#bIcal').value.trim();
+  await api('/api/brief/config', body);
+  if (!quiet) osd('Radiogiornale salvato');
+  await loadBrief();
+}
+async function briefStatus() {
+  try {
+    const s = await api('/api/brief/status');
+    const errs = (s.errors || []).length ? ` · ⚠ ${s.errors.join(' · ')}` : '';
+    const who = s.last_at ? (s.manual ? ' (a mano)' : ' (programmato)') : '';
+    const txt = s.ai === true ? ' · testo di Claude' : s.ai === false ? ' · testo semplice' : '';
+    $('#bStatus').innerHTML = s.running ? '⏳ Preparo e leggo il radiogiornale…'
+      : `Prossimo: <b>${esc(s.next || 'nessuno (non attivo)')}</b><br>Ultimo: ${ago(s.last_at)}${who}${s.ok === true ? ' <span class="ok-t">✓</span>' : s.ok === false ? ' <span class="ko-t">✗</span>' : ''}${s.seconds ? ` · ${Math.round(s.seconds / 6) / 10} min` : ''}${txt}${esc(errs)}`;
+    if (s.running) setTimeout(briefStatus, 3000);
+  } catch {}
+}
+$('#briefSec').addEventListener('toggle', () => { if ($('#briefSec').open) loadBrief(); });
+function briefTriggerUI() {
+  const pw = $('#bTrigger').value === 'power_on';
+  $('#bRowSched').hidden = pw; $('#bRowPower').hidden = !pw;
+}
+$('#bTrigger').onchange = briefTriggerUI;
+$('#briefSkip').onclick = () => run(async () => { const r = await api('/api/brief/stop', {}); osd('⏭ Radiogiornale saltato: ' + r.done); await sleep(1500); });
+$('#bSave').onclick = () => run(() => saveBrief());
+$('#bIcalClear').onclick = () => run(async () => { await api('/api/brief/config', { clear_ical: true }); await loadBrief(); });
+$('#bPlay').onclick = () => run(async () => { await saveBrief(true); await api('/api/brief/play', {}); osd('📻 Radiogiornale in preparazione…'); setTimeout(briefStatus, 800); });
+$('#bPreview').onclick = () => run(async () => {
+  await saveBrief(true);
+  $('#bText').hidden = false; $('#bText').textContent = '⏳ Claude sta scrivendo…';
+  const r = await api('/api/brief/preview', {});
+  const words = r.text.split(/\s+/).filter(w => w && w !== '—').length;
+  const mins = Math.max(1, Math.round(words / (+$('#bRate').value || 165) * 10) / 10);
+  $('#bText').textContent = (r.ai ? '✓ Testo scritto da Claude' : '⚠ Testo semplice (senza Claude)') + ` · ${words} parole · circa ${String(mins).replace('.', ',')} min di voce\n\n` + r.text + ((r.errors || []).length ? '\n\n⚠ ' + r.errors.join('\n⚠ ') : '') + ((r.sources || []).length ? '\n\nFonti: ' + r.sources.join(' · ') : '');
+});
+$('#bVoiceTest').onclick = () => run(async () => {
+  const r = await api('/api/brief/voice-test', { voice: $('#bVoice').value, rate: +$('#bRate').value, sting: $('#bSting').value });
+  const a = $('#bAudio'); a.src = r.url; a.play().catch(() => {});
+});
+
+async function loadCalls() {
+  try {
+    const r = await api('/api/call/log');
+    const base = r.lan_url || location.origin;
+    $('#callStart').textContent = base + '/api/call/start';
+    $('#callEnd').textContent = base + '/api/call/end';
+    $('#callEvents').innerHTML = r.events.slice(0, 4).map(e => `<li>${esc(e.t)} · ${e.event === 'start' ? 'inizio' : 'fine'} · ${esc(e.note)}</li>`).join('') || '<li>nessun evento</li>';
+    $('#callBadge').textContent = r.active ? '📞 in corso' : '';
+  } catch (e) { showErr(e); }
+}
+$('#callSec').addEventListener('toggle', () => { if ($('#callSec').open) loadCalls(); });
+document.querySelectorAll('[data-copy]').forEach(b => b.onclick = async () => {
+  const t = $('#' + b.dataset.copy).textContent;
+  try { await navigator.clipboard.writeText(t); osd('Copiato'); }
+  catch { const r = document.createRange(); r.selectNodeContents($('#' + b.dataset.copy)); getSelection().removeAllRanges(); getSelection().addRange(r); }
+});
+
+async function loadSite() {
+  try {
+    const r = await api('/api/site/config'), c = r.config, s = r.status;
+    $('#sOn').checked = c.enabled; $('#sUrl').value = c.url; $('#sStart').value = c.start; $('#sEnd').value = c.end;
+    $('#sToken').value = ''; $('#sToken').placeholder = c.has_token ? `Salvato (${c.token_hint}) – incolla per sostituire` : 'dal plugin DF Now Playing';
+    dayChips($('#sDays'), c.days);
+    $('#siteBadge').textContent = c.enabled ? (r.in_hours ? 'in orario' : 'fuori orario') : 'spento';
+    const what = s.payload ? (s.payload.on_air ? `${s.payload.station}${s.payload.title ? ' · ' + s.payload.title : ''}` : (s.payload.reason === 'off_hours' ? 'fuori orario' : 'in pausa')) : '';
+    $('#sStatus').innerHTML = s.last_push ? `Ultimo invio: ${ago(s.last_push)} ${s.ok ? '<span class="ok-t">✓</span>' : '<span class="ko-t">✗ ' + esc(s.detail) + '</span>'}${what ? ' · ' + esc(what) : ''}` : 'Nessun invio ancora.';
+  } catch (e) { showErr(e); }
+}
+async function saveSite(quiet) {
+  const body = { enabled: $('#sOn').checked, url: $('#sUrl').value.trim(), start: $('#sStart').value || '09:00', end: $('#sEnd').value || '19:00', days: chosenDays($('#sDays')) };
+  if ($('#sToken').value.trim()) body.token = $('#sToken').value.trim();
+  await api('/api/site/config', body);
+  if (!quiet) osd('Sito web salvato');
+  await loadSite();
+}
+$('#siteSec').addEventListener('toggle', () => { if ($('#siteSec').open) loadSite(); });
+$('#sSave').onclick = () => run(() => saveSite());
+$('#sTest').onclick = () => run(async () => {
+  await saveSite(true);
+  const r = await api('/api/site/test', {});
+  osd(r.payload.on_air ? `✓ Inviato: ${r.payload.station}` : `✓ Inviato: ${r.payload.reason === 'off_hours' ? 'fuori orario' : 'in pausa'}`);
+  await loadSite();
+});
+// ---------------------------------------------------------------- avvio
+setInterval(() => { if (document.visibilityState === 'visible' && !dragging && !dlg.open && !nav.loading) loadState(); }, 8000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loadState(); });
+loadState();
+</script>
+<script>if ('serviceWorker' in navigator && isSecureContext) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
+</body>
+</html>

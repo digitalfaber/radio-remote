@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1B5C7A">
+<title>Guida · Radio Remote · Digital Faber</title>
+<script>try { const t = localStorage.getItem('rr-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
+<style>
+:root {
+  --petrol:#1B5C7A; --orange:#E8590C; --deep:#0E2637;
+  --bg:#F8F7F4; --surface:#FFFFFF; --surface-2:#F2F0EC; --ink:#1A1A1A; --muted:#6B6A66;
+  --line:#E0DDD8; --soft:rgba(27,92,122,.08); --soft-o:rgba(232,89,12,.10);
+  --shadow:0 1px 2px rgba(14,38,55,.06), 0 8px 24px rgba(14,38,55,.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) {
+    --petrol:#5FA3C4; --orange:#F2702A; --bg:#081925; --surface:#0E2637; --surface-2:#13324A;
+    --ink:#EEF2F4; --muted:#93A7B4; --line:#1E4157; --soft:rgba(95,163,196,.12); --soft-o:rgba(242,112,42,.16);
+    --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+  }
+  :root:not([data-theme=light]) .logo-light { display:none; }
+  :root:not([data-theme=light]) .logo-dark { display:block; }
+}
+:root[data-theme=dark] {
+  --petrol:#5FA3C4; --orange:#F2702A; --bg:#081925; --surface:#0E2637; --surface-2:#13324A;
+  --ink:#EEF2F4; --muted:#93A7B4; --line:#1E4157; --soft:rgba(95,163,196,.12); --soft-o:rgba(242,112,42,.16);
+  --shadow:0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.25);
+}
+.logo-dark { display:none; }
+:root[data-theme=dark] .logo-light { display:none; }
+:root[data-theme=dark] .logo-dark { display:block; }
+
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:84px; }
+body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.6 system-ui, -apple-system, "Segoe UI", Arial, sans-serif; -webkit-font-smoothing:antialiased; }
+a { color:var(--petrol); }
+.topbar { position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:14px; padding:12px 24px;
+  background:color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+.topbar img { height:24px; }
+.topbar .app { font-weight:600; color:var(--muted); padding-left:12px; border-left:1px solid var(--line); }
+.back { margin-left:auto; font-weight:600; text-decoration:none; padding:8px 14px; border-radius:10px; background:var(--petrol); color:#fff; white-space:nowrap; }
+:root[data-theme=dark] .back { color:#081925; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .back { color:#081925; } }
+
+.wrap { display:grid; grid-template-columns:220px minmax(0,1fr); gap:32px; max-width:1180px; margin:0 auto; padding:28px 24px 64px; }
+nav.toc { position:sticky; top:88px; align-self:start; }
+nav.toc h4 { margin:0 0 8px; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+nav.toc a { display:block; padding:6px 10px; border-radius:8px; color:var(--ink); text-decoration:none; font-size:14px; }
+nav.toc a:hover { background:var(--surface-2); }
+nav.toc a.on { background:var(--soft); color:var(--petrol); font-weight:600; }
+nav.toc select { display:none; }
+
+main { min-width:0; }
+.hero { background:linear-gradient(135deg, var(--petrol), var(--deep)); color:#fff; border-radius:18px; padding:28px; box-shadow:var(--shadow); }
+.hero h1 { margin:0 0 4px; font-size:30px; letter-spacing:-.01em; }
+.hero p { margin:0; opacity:.85; color:#fff; }
+.ver { display:inline-block; margin-top:14px; font-size:13px; font-weight:700; background:var(--orange); color:#fff; padding:4px 12px; border-radius:99px; }
+.cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:12px; margin:20px 0 8px; }
+.cards div { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px 16px; box-shadow:var(--shadow); }
+.cards b { display:block; color:var(--petrol); margin-bottom:2px; }
+.cards span { font-size:13px; color:var(--muted); }
+
+section { background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:22px 26px; margin-top:18px; box-shadow:var(--shadow); }
+h2 { margin:0 0 10px; font-size:20px; display:flex; align-items:center; gap:10px; }
+h2::before { content:""; width:4px; height:20px; border-radius:3px; background:var(--orange); }
+h3 { margin:18px 0 6px; font-size:15px; color:var(--petrol); }
+p, li { color:var(--ink); }
+ul { padding-left:20px; margin:6px 0; } li { margin:3px 0; }
+.muted { color:var(--muted); }
+.note { background:var(--soft); border-left:3px solid var(--petrol); padding:10px 14px; border-radius:0 10px 10px 0; margin:12px 0; font-size:14px; }
+.warn { background:var(--soft-o); border-left:3px solid var(--orange); padding:10px 14px; border-radius:0 10px 10px 0; margin:12px 0; font-size:14px; }
+table { width:100%; border-collapse:collapse; margin:8px 0; font-size:14px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.05em; }
+kbd { font:inherit; font-size:12px; font-weight:700; padding:1px 7px; border:1px solid var(--line); border-bottom-width:2px; border-radius:6px; background:var(--surface-2); white-space:nowrap; }
+code { font:13px ui-monospace, SFMono-Regular, Menlo, monospace; background:var(--surface-2); padding:1px 6px; border-radius:6px; }
+pre { background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:12px 14px; overflow-x:auto; font:13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.log td:first-child { white-space:nowrap; font-weight:700; color:var(--petrol); }
+.df { display:grid; grid-template-columns:auto 1fr; gap:6px 18px; font-size:14px; }
+.df dt { color:var(--muted); } .df dd { margin:0; }
+footer { text-align:center; color:var(--muted); font-size:13px; margin-top:28px; }
+
+@media (max-width:820px) {
+  .wrap { grid-template-columns:minmax(0,1fr); padding:16px 14px 48px; gap:12px; }
+  nav.toc { position:sticky; top:62px; z-index:4; }
+  nav.toc h4, nav.toc a { display:none; }
+  nav.toc select { display:block; width:100%; font:inherit; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--surface); color:var(--ink); }
+  .topbar { padding:10px 14px; } .topbar .app { display:none; } .topbar img { height:20px; }
+  .cards { grid-template-columns:1fr 1fr; gap:8px; } .cards div { padding:12px; }
+  section { padding:18px; } .hero { padding:22px; } .hero h1 { font-size:24px; }
+  th:nth-child(3), td:nth-child(3) { display:none; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <img class="logo-light" src="/static/logo.png" alt="Digital Faber">
+  <img class="logo-dark" src="/static/logo-dark.png" alt="Digital Faber">
+  <span class="app">Radio Remote — Guida</span>
+  <a class="back" href="/">← Torna al pannello</a>
+</header>
+
+<div class="wrap">
+  <nav class="toc" id="toc">
+    <h4>Indice</h4>
+    <select id="tocSel" aria-label="Vai alla sezione"></select>
+  </nav>
+
+  <main>
+    <div class="hero" id="panoramica">
+      <h1>Radio Remote</h1>
+      <p>Controllo da browser per radio con chip Frontier Silicon (Hama DIR3110 e compatibili UNDOK/OKTIV), su rete locale.</p>
+      <span class="ver" id="ver">v5.11.0 · 02/12/2026</span>
+    </div>
+
+    <div class="cards">
+      <div><b>Player</b><span>Accensione, volume, muto, play/pausa, now playing con copertina</span></div>
+      <div><b>Sorgenti</b><span>Internet radio, DAB, FM, Bluetooth, lettore, AUX</span></div>
+      <div><b>Preset</b><span>Richiamo, salvataggio della stazione in onda, nomi personalizzati</span></div>
+      <div><b>Sfoglia e cerca</b><span>Menu completo della radio, liste lunghe senza limiti</span></div>
+      <div><b>FM</b><span>Sintonizzatore, scan intelligente con soglia di segnale e RDS</span></div>
+      <div><b>DAB</b><span>Stazioni con le frecce, scansione completa, pulizia lista</span></div>
+      <div><b>Comfort</b><span>Sleep timer, equalizzatore, tema chiaro/scuro, scorciatoie</span></div>
+      <div><b>Scopri ✨</b><span>Ricerca AI tra oltre 40.000 stazioni del mondo e preferiti personali</span></div>
+      <div><b>Voce e mini player</b><span>Comandi vocali in italiano, link ai testi, player compatto nella toolbar di Chrome</span></div>
+      <div><b>Affidabilità</b><span>Ritrova da sola la radio se cambia indirizzo IP</span></div>
+    </div>
+
+    <section id="primi-passi">
+      <h2>Primi passi</h2>
+      <p>Radio Remote gira come servizio sul <b>Mac Mini</b> e fa da ponte tra il browser e la radio. Funziona da qualsiasi dispositivo collegato alla rete di casa.</p>
+      <table>
+        <tr><th>Da dove</th><th>Indirizzo</th></tr>
+        <tr><td>Mac Mini</td><td><code>http://localhost:8765</code></td></tr>
+        <tr><td>Telefono, tablet, altri computer</td><td><code>http://&lt;IP del Mac&gt;:8765</code></td></tr>
+      </table>
+      <div class="note">Sul telefono conviene aggiungere la pagina ai segnalibri o alla schermata Home. Radio e Mac hanno un indirizzo fisso, riservato sul router (DHCP), quindi il link non cambia.</div>
+      <h3>Com'è organizzata la pagina</h3>
+      <ul>
+        <li><b>Desktop</b>: a sinistra sorgenti, sleep ed EQ; al centro player e Sfoglia (o il sintonizzatore FM); a destra i preset.</li>
+        <li><b>Tablet</b>: due colonne, con i preset sotto il player.</li>
+        <li><b>Telefono</b>: player in alto, sorgenti a scorrimento orizzontale, e tre schede in basso: <b>Preset</b>, <b>Sfoglia</b>, <b>Altro</b>.</li>
+      </ul>
+      <p class="muted">Lo stato si aggiorna da solo ogni 8 secondi, solo mentre la pagina è visibile.</p>
+    </section>
+
+    <section id="player">
+      <h2>Player</h2>
+      <ul>
+        <li><b>⏻ Accensione</b> (in alto a destra): accende o mette in standby. Quando la radio è accesa il pulsante è arancio.</li>
+        <li><b>Now playing</b>: nome della stazione, testo che trasmette (titolo, programma), artista e album quando disponibili, e la copertina o il logo inviato dalla stazione. L'etichetta arancio indica la sorgente; le barrette animate indicano che sta suonando.</li>
+        <li><b>Volume</b>: trascina il cursore. Il comando parte quando lo rilasci.</li>
+        <li><b>Muto</b>: il pulsante a sinistra del cursore. Quando il muto è attivo il pulsante diventa arancio, il cursore si attenua e compare "Muto".</li>
+        <li><b>Stop / Riprendi</b> in Internet radio e DAB: sono dirette, quindi la radio non accetta la pausa. ■ ferma l'ascolto (l'etichetta della sorgente indica "fermo"), ▶ riprende la stessa stazione. Se il firmware rifiuta anche lo stop, Radio Remote disattiva l'audio e te lo segnala.</li>
+        <li><b>Play/pausa</b>: negli stream da Scopri, in Bluetooth e nel lettore.</li>
+        <li><b>⏮ ⏭</b>: brano precedente/successivo in Bluetooth e lettore; in FM avviano lo <a href="#fm">scan intelligente</a>.</li>
+        <li><b>☆ Salva</b>: salva la stazione in onda in un preset (vedi <a href="#preset">Preset</a>).</li>
+      </ul>
+      <h3>Sleep timer ed equalizzatore</h3>
+      <ul>
+        <li><b>Sleep timer</b>: scegli Off, 15, 30, 45, 60 o 90 minuti. Sotto vedi quanto manca allo spegnimento.</li>
+        <li><b>Equalizzatore</b>: è nel riquadro di riproduzione, a destra dei comandi (su telefono sotto). I preset sono quelli della radio. Con "Il mio EQ" compaiono due cursori per <b>Bassi</b> e <b>Alti</b> (da −7 a +7) e l'interruttore <b>Loudness</b>: le modifiche vanno subito alla radio e restano salvate lì.</li>
+      </ul>
+    </section>
+
+    <section id="sorgenti">
+      <h2>Sorgenti</h2>
+      <p>L'elenco viene letto dalla radio. Cambiando sorgente, preset e Sfoglia si aggiornano da soli dopo qualche secondo.</p>
+      <table>
+        <tr><th>Sorgente</th><th>Cosa trovi</th><th>Frecce ← →</th></tr>
+        <tr><td>Internet radio</td><td>Preset, menu completo (paesi, generi, ricerca)</td><td>Preset prec./succ.</td></tr>
+        <tr><td>Stream da Scopri</td><td>Stazioni dal mondo inviate dal Mac, titolo del brano</td><td>Preferito prec./succ.</td></tr>
+        <tr><td>DAB</td><td>Preset, lista stazioni, scansione e pulizia</td><td>Stazione prec./succ.</td></tr>
+        <tr><td>FM</td><td>Preset, sintonizzatore con segnale e RDS</td><td>Scan intelligente</td></tr>
+        <tr><td>Lettore / Spotify</td><td>Controlli brano, menu se previsto dalla radio</td><td>Brano prec./succ.</td></tr>
+        <tr><td>Bluetooth</td><td>Controlli brano</td><td>Brano prec./succ.</td></tr>
+        <tr><td>Ingresso AUX</td><td>Solo volume</td><td>—</td></tr>
+      </table>
+    </section>
+
+    <div class="note">All'accensione da Radio Remote, se la radio non ha una sorgente valida viene impostata l'ultima usata (o Radio Internet); se dopo qualche secondo non suona nulla in Internet radio o DAB, parte l'ultimo preset scelto (o il preset 1).</div>
+
+    <section id="preset">
+      <h2>Preset</h2>
+      <p>I preset sono gli slot numerati salvati sulla radio, separati per sorgente: Internet, DAB e FM hanno ciascuna i propri. Clicca un preset per ascoltarlo; quello in onda è evidenziato in arancio.</p>
+      <h3>Salvare la stazione in onda</h3>
+      <ul>
+        <li>Premi <b>☆ Salva</b> nel player: la colonna dei preset chiede "Dove salvo…?" e mostra tutti gli slot, compresi i vuoti, con il bordo tratteggiato.</li>
+        <li>Scegli lo slot e conferma. Se è occupato, ti viene detto quale stazione sostituisci.</li>
+        <li>In alternativa: <b>Modifica</b> → icona <b>⤓</b> sulla riga dello slot.</li>
+      </ul>
+      <h3>Nomi personalizzati</h3>
+      <ul>
+        <li><b>Modifica</b> → <b>✎</b> sulla riga: scrivi il nome e premi Invio. Campo vuoto = torna al nome originale.</li>
+        <li>Il nome è salvato sul Mac (<code>labels.json</code>) e lo vedi solo in Radio Remote, non sul display della radio.</li>
+        <li>È legato alla stazione salvata: se sovrascrivi lo slot con un'altra stazione, il nome personalizzato non la segue.</li>
+      </ul>
+      <h3>Preset FM e nomi automatici</h3>
+      <p>La radio salva i preset FM con la sola frequenza. Quando una frequenza è in onda e trasmette il nome RDS, Radio Remote se lo ricorda e lo mostra sul preset, con la frequenza in piccolo sotto.</p>
+      <div class="warn"><b>Limite della radio:</b> la Hama DIR3110 non permette di <b>eliminare</b> né di <b>riordinare</b> i preset via rete, e nemmeno di rinominarli sulla radio. Un preset si cambia sovrascrivendolo con un'altra stazione, come sulle autoradio. Fuori dalla modalità Modifica la lista mostra solo gli slot occupati.</div>
+    </section>
+
+    <section id="sfoglia">
+      <h2>Sfoglia e cerca</h2>
+      <p>È il menu della radio per la sorgente attiva: in Internet radio paesi, generi, ultimi ascoltati, ricerca; in DAB la lista delle stazioni.</p>
+      <ul>
+        <li>Icona <b>cartella</b>: apre il livello successivo. Icona <b>▶</b>: avvia la stazione. Icona <b>lente</b>: apre il campo di ricerca.</li>
+        <li><b>‹</b> torna indietro di un livello, <b>⌂</b> torna al menu principale. In alto vedi il percorso.</li>
+        <li><b>Liste lunghe</b>: la radio invia circa 30 voci per volta. Radio Remote ne carica fino a 150 per richiesta e, scorrendo verso il fondo, scarica da sola le successive. "Carica altri" resta come riserva.</li>
+      </ul>
+      <div class="note">Le cartelle molto grandi (per esempio tutte le stazioni di un paese) richiedono qualche secondo per ogni blocco: è la radio a rispondere lentamente.</div>
+    </section>
+
+    <section id="scopri">
+      <h2>Scopri e Preferiti</h2>
+      <p>La scheda <b>Scopri</b> (accanto a Sfoglia) cerca stazioni in tutto il mondo tramite <b>Radio Browser</b>, un archivio aperto con decine di migliaia di radio. La stazione scelta viene inviata alla radio dal Mac, anche se non è nel catalogo della radio.</p>
+      <h3>Cercare</h3>
+      <ul>
+        <li><b>Con l'AI</b> (badge ✨ AI attivo): scrivi come parleresti, ad esempio "jazz tranquillo per lavorare", "rock anni '80 italiano", "notiziari in inglese". Claude traduce la richiesta in generi e paesi e ordina i risultati per pertinenza. Sopra la lista vedi cosa ha capito.</li>
+        <li><b>Senza AI</b>: le parole cercano nel nome e nei generi; i pulsanti dei generi fanno una ricerca immediata.</li>
+        <li><b>Qualità minima</b>: il menu accanto ad AI (Qualità: tutte, ≥ 96 … ≥ 320 kbps) mostra solo le stazioni con quel bitrate o superiore, e rifà subito l'ultima ricerca. La scelta viene ricordata. Con l'AI puoi anche chiederlo a parole ("jazz in alta qualità"). Il bitrate è quello dichiarato dalla stazione su Radio Browser; le stazioni senza bitrate dichiarato vengono escluse quando il filtro è attivo.</li>
+        <li>Ogni risultato mostra logo, paese, generi, formato e qualità. <b>▶</b> la manda alla radio, <b>♡</b> la aggiunge ai Preferiti.</li>
+      </ul>
+      <h3>Mentre suona uno stream</h3>
+      <ul>
+        <li>Il player mostra "Stream · Scopri", il nome e il logo della stazione e il <b>titolo del brano</b>, che il Mac legge direttamente dallo stream (aggiornato ogni 20 secondi circa, se la stazione lo trasmette).</li>
+        <li>Il pulsante accanto al nome diventa <b>♡ Preferito</b>.</li>
+        <li>Le frecce <kbd>←</kbd> <kbd>→</kbd> passano al preferito precedente/successivo.</li>
+        <li>Per tornare alla radio normale scegli una sorgente o un preset.</li>
+      </ul>
+      <h3>Preferiti</h3>
+      <p>Nella colonna dei preset scegli <b>Preferiti</b>. A differenza dei preset della radio, qui non c'è limite di numero e con <b>Modifica</b> puoi riordinare (▲▼) ed eliminare. Sono salvati sul Mac (<code>favorites.json</code>).</p>
+      <h3>Chiave API per l'AI</h3>
+      <p>⚙ Impostazioni → <b>Ricerca AI (Claude)</b>: incolla una chiave API di Anthropic (si crea dalla console di Claude) e premi "Salva chiave". La chiave viene verificata, salvata solo sul Mac e mai mostrata nella pagina. Senza chiave la ricerca funziona comunque, senza AI. Il costo per un uso domestico è di pochi centesimi.</p>
+      <div class="note">Alcune stazioni trasmettono solo in HTTPS, che il firmware della radio potrebbe non gestire: in quel caso il Mac fa da ponte e le ripassa alla radio. Se una stazione non parte, provane un'altra simile: alcuni formati (per esempio HLS) non sono supportati e vengono esclusi.</div>
+    </section>
+
+    <section id="fm">
+      <h2>FM</h2>
+      <p>In FM il riquadro Sfoglia diventa un sintonizzatore.</p>
+      <ul>
+        <li><b>Frequenza</b> grande al centro, cursore su tutta la banda (87,5–108 MHz), pulsanti <b>−1 / −0,05 / +0,05 / +1</b> MHz e inserimento diretto (es. <code>104,5</code> → Vai).</li>
+        <li><b>Segnale</b>: qualità in percentuale, verde quando supera la soglia; il badge <b>RDS</b> indica che la stazione trasmette dati RDS. Passando col mouse sulla percentuale vedi il valore grezzo della radio.</li>
+        <li><b>Qualità min.</b>: soglia sotto la quale lo scan scarta una stazione. È salvata nel browser (default 60%).</li>
+      </ul>
+      <h3>Scan intelligente</h3>
+      <p>La ricerca automatica della radio si ferma anche su frequenze disturbate. Con <b>⏮ ⏭</b> o <kbd>←</kbd> <kbd>→</kbd> Radio Remote:</p>
+      <ol>
+        <li>avvia la ricerca della radio;</li>
+        <li>aspetta che la frequenza si fermi e lascia tempo all'RDS di agganciarsi;</li>
+        <li>accetta la stazione se la qualità supera la soglia <b>oppure</b> se c'è RDS;</li>
+        <li>altrimenti riparte, fino a 20 tentativi o al giro completo della banda.</li>
+      </ol>
+      <p class="muted">Ogni salto richiede 2–3 secondi. Se lo scan si ferma ancora su stazioni disturbate alza la soglia; se ne salta di buone, abbassala.</p>
+      <div class="note">Sulla DIR3110 il valore di segnale della radio è <b>inverso</b> (più basso = migliore: 51 su una stazione pulita, 70 su una disturbata). La percentuale mostrata è già convertita.</div>
+    </section>
+
+    <section id="dab">
+      <h2>DAB</h2>
+      <ul>
+        <li><kbd>←</kbd> <kbd>→</kbd> scorrono la <b>lista delle stazioni ricevute</b>, non solo i preset.</li>
+        <li><b>↻ Scansione completa</b> (in Sfoglia, solo in DAB): cerca tutte le stazioni disponibili. Dura 1–2 minuti e interrompe l'ascolto; durante la scansione vedi il tempo trascorso.</li>
+        <li><b>Rimuovi non ricevibili</b>: toglie dalla lista le stazioni che la radio non riceve più. Da usare dopo uno spostamento della radio o un cambio d'antenna.</li>
+      </ul>
+    </section>
+
+    <section id="voce">
+      <h2>Comandi vocali</h2>
+      <p>Premi <b>🎤</b> nella barra in alto (o il tasto <kbd>V</kbd>) e parla in italiano. Claude interpreta la frase e la traduce in comandi per la radio; la risposta compare per qualche secondo in alto.</p>
+      <ul>
+        <li>"Accendi la radio", "spegni", "metti in standby"</li>
+        <li>"Volume a 15", "alza un po'", "abbassa di tre", "muto", "togli il muto"</li>
+        <li>"Metti il DAB", "passa all'FM", "sintonizza 104,5"</li>
+        <li>"Metti Radio Popolare", "preset 3", "metti il preferito Jazz24"</li>
+        <li>"Metti una radio jazz tranquilla" (cerca con Scopri e manda in onda la migliore)</li>
+        <li>"Dammi una lista di radio deep house a 320 kbps" (mostra i risultati in Scopri, o nel mini player sotto "🔎 Risultati ricerca", senza far partire nulla)</li>
+        <li>"Ferma", "riprendi", "spegni tra mezz'ora"</li>
+        <li>Si possono combinare: "accendi, metti Radio Deejay e volume a 12".</li>
+      </ul>
+      <div class="note"><b>Requisiti.</b> Il pulsante compare solo se la chiave AI è configurata e la pagina è aperta sul Mac come <code>http://localhost:8765</code>: il browser concede il microfono solo a indirizzi sicuri, quindi da telefono o da <code>http://IP_DEL_SERVER:8765</code> il microfono non è disponibile. Il riconoscimento vocale di Chrome invia l'audio ai server Google per la trascrizione; il testo trascritto va poi a Claude.</div>
+    </section>
+
+    <section id="testi">
+      <h2>Testi dei brani</h2>
+      <p>Quando la stazione trasmette il titolo nel formato "Artista - Titolo", sotto il player compaiono tre link: <b>📝 Testo</b> (ricerca su Genius), <b>Spotify</b> e <b>YouTube</b>. Si aprono in una nuova scheda; la pagina non scarica né mostra i testi direttamente, per rispetto dei diritti d'autore.</p>
+      <p>Funziona con le Internet radio e gli stream di Scopri che inviano il titolo; in FM dipende dal testo RDS, in DAB dal DLS della stazione. Se il titolo contiene solo slogan o nomi di programma, i link non compaiono.</p>
+    </section>
+
+    <section id="mini">
+      <h2>Mini player</h2>
+      <p>Una versione compatta del pannello: copertina, nome, titolo, link al testo, accensione, controlli, volume e il selettore di sorgente e l'elenco scorrevole dei preset (o dei Preferiti, scegliendo ♥ Preferiti nel selettore o durante uno stream). Se la radio è in standby, scegliere una sorgente la accende. Indirizzo diretto: <code>http://localhost:8765/mini</code>.</p>
+      <h3>Finestra fluttuante</h3>
+      <p>Il pulsante della finestra nella barra in alto apre una <b>striscia compatta</b> sempre in primo piano (Chrome/Edge recenti): copertina, stazione e titolo, ⏮ ▶/■ ⏭, muto, volume, accensione e ↗ per tornare al pannello. Se la allarghi o la restringi, si adatta: prima sparisce il volume, poi copertina e muto. Indirizzo diretto: <code>http://localhost:8765/mini?strip=1</code>. Lista, sorgente e link al testo restano nel popup dell'estensione e nel pannello.</p>
+      <h3>Estensione per la toolbar di Chrome</h3>
+      <ol>
+        <li>Apri <code>chrome://extensions</code> e attiva <b>Modalità sviluppatore</b> (in alto a destra).</li>
+        <li><b>Carica estensione non pacchettizzata</b> → scegli la cartella <code>~/progetti/radio-remote/chrome-extension</code>.</li>
+        <li>Clicca l'icona del puzzle 🧩 e fissa <b>Radio Remote</b> con la puntina.</li>
+      </ol>
+      <p>Cliccando l'icona DF si apre il mini player; in fondo c'è il link <b>Apri il pannello ↗</b>. Se il servizio sul Mac è fermo, il popup lo segnala con il comando per riavviarlo. Dopo un aggiornamento di Radio Remote, in <code>chrome://extensions</code> premi ↻ sull'estensione.</p>
+      <div class="note">Nel popup dell'estensione Chrome può non mostrare la richiesta del microfono: per i comandi vocali usa il pannello o la finestra fluttuante.</div>
+    </section>
+
+    <section id="radiogiornale">
+      <h2>Radiogiornale</h2>
+      <p>Al mattino la radio si accende e una voce legge un notiziario di circa due minuti scritto da Claude: meteo, agenda del giorno, notizie e una curiosità finale. Poi parte la stazione che hai scelto. Si configura in ⚙ Impostazioni → <b>Radiogiornale</b>.</p>
+      <ul>
+        <li><b>Quando</b>, due modi a scelta:
+          <ul>
+            <li><b>Alla prima accensione del giorno</b> (consigliato): quando accendi la radio, dal pannello, dal mini player, a voce o con il suo tasto, parte il radiogiornale. Vale una volta al giorno, nei giorni evidenziati e solo se l'accensione avviene entro l'orario "Entro le" (per esempio le 12:00), così la sera non ti sorprende. Il testo e l'audio vengono preparati in anticipo dall'orario "preparato dalle", quindi partono dopo pochi secondi; se non è pronto (Mac acceso più tardi) viene preparato al momento e parte dopo circa 30–60 secondi, mentre la radio suona normalmente.</li>
+            <li><b>A un orario fisso</b>: all'orario indicato la radio si accende da sola e legge il radiogiornale.</li>
+          </ul>
+          Serve sempre il Mac acceso e non in stop. Sotto i pulsanti vedi <b>Prossimo</b> e <b>Ultimo</b> ("a mano" o "programmato"). <b>▶ Ascolta ora</b> lo fa partire subito.</li>
+        <li><b>Saltarlo</b>: mentre suona, nel pannello e nel mini player compare <b>⏭ Salta il radiogiornale</b>; puoi anche dire "salta il radiogiornale". Torna la stazione scelta in "Dopo" o, se non c'è, quella che ascoltavi prima.</li>
+        <li><b>Ritmo e stacchi</b>: velocità della voce (Lento, Calmo, Normale, Svelto) e il suono tra una sezione e l'altra (swoosh, campanello o nessuno), con una pausa prima e dopo; tra i paragrafi della stessa notizia c'è una pausa breve.</li>
+        <li><b>Durata</b>: Breve (~2 minuti, una frase per notizia), Media (~3 minuti, un breve paragrafo per notizia) o Lunga (~5 minuti, due paragrafi).</li>
+        <li><b>Voce</b>: le voci italiane installate sul Mac. "▶ Prova" la fa ascoltare nel browser. Per una voce più naturale scarica una voce Premium o Avanzata da Impostazioni di Sistema → Accessibilità → Contenuto letto ad alta voce → Gestisci voci.</li>
+        <li><b>Poi</b>: dopo la lettura parte il preset o il preferito scelto; se non hai scelto nulla, torna quello che stavi ascoltando prima.</li>
+        <li><b>Meteo</b>: Open-Meteo per la località indicata. <b>Notizie</b>: la <b>classifica</b> (per impostazione Google News Italia, ordinata per importanza) decide quali sono le notizie del momento; i <b>feed degli articoli</b> (per impostazione ANSA e Corriere della Sera) forniscono il testo per raccontarle. Alcune testate (per esempio Il Post) rifiutano le richieste automatiche con un errore 403: in quel caso usa un altro feed. Claude sceglie i temi più in alto in classifica, lasciando fuori cultura, spettacoli e sport salvo che siano la notizia del giorno. In fondo a "📝 Testo" trovi quante notizie ha fornito ogni fonte. <b>Curiosità</b>: un fatto dell'"accadde oggi" di Wikipedia, raccontato in due paragrafi.</li>
+        <li><b>Escludi</b>: gli eventi dell'agenda il cui titolo contiene una di queste parole vengono ignorati (es. gli avvisi di spedizione che Gmail aggiunge da solo al calendario e che il calendario web può nascondere, ma che il feed iCal contiene). Le emoji nei titoli non vengono lette.</li>
+        <li><b>Agenda</b>: incolla l'"Indirizzo segreto in formato iCal" del calendario Google (Impostazioni del calendario → Integra calendario). Resta salvato solo sul Mac e non viene più mostrato. "Solo riepilogo" legge quanti impegni hai e a che ora inizia il primo, senza titoli: utile se in stanza c'è altra gente.</li>
+        <li><b>📝 Testo</b> mostra cosa leggerebbe la voce senza far suonare la radio; <b>▶ Ascolta ora</b> lo manda subito in onda.</li>
+      </ul>
+      <div class="note">La radio riceve il notiziario dal Mac come file audio WAV, una sezione alla volta: il lettore della radio si ferma sui file lunghi, quindi ogni sezione (saluto e meteo, agenda, ogni notizia, curiosità) è un file breve e il Mac manda la successiva quando la radio ha finito. Se una fonte non risponde (feed, calendario, meteo), il radiogiornale parte lo stesso senza quella parte e l'errore compare sotto i pulsanti. Senza chiave AI, o se Claude non risponde, il testo è un riepilogo semplice: "📝 Testo" e la riga di stato indicano sempre se il testo è di Claude e, in caso contrario, perché.</div>
+    </section>
+
+    <section id="sito">
+      <h2>Sito web: "sto ascoltando"</h2>
+      <p>Radio Remote può mostrare sul tuo sito WordPress cosa suona in ufficio, con il plugin <b>DF Now Playing</b> (file <code>df-now-playing.zip</code>).</p>
+      <ol>
+        <li>WordPress → Plugin → Aggiungi nuovo → <b>Carica plugin</b> → scegli <code>df-now-playing.zip</code> → Attiva.</li>
+        <li>Impostazioni → <b>DF Now Playing</b>: copia il token.</li>
+        <li>Radio Remote → ⚙ Impostazioni → <b>Sito web</b>: indirizzo del sito, token, orario e giorni; "Prova invio".</li>
+        <li>Nella pagina del sito aggiungi un blocco <b>Shortcode</b> con <code>[df_now_playing]</code>.</li>
+      </ol>
+      <ul>
+        <li>Il Mac invia solo nell'orario impostato: fuori orario il widget mostra il testo "fuori orario"; se la radio è spenta, in pausa o in muto, mostra "in pausa".</li>
+        <li>Se il sito non riceve aggiornamenti per 15 minuti (Mac spento, rete giù) il widget passa da solo a "fuori orario".</li>
+        <li>Al sito arrivano solo stazione, titolo, sorgente, logo e il link al sito della stazione: nessun comando e nessun indirizzo della tua rete.</li>
+        <li><b>Link alla stazione</b>: la radio non comunica il sito delle stazioni, quindi Radio Remote lo cerca su Radio Browser per nome. Lo usa solo se il nome corrisponde esattamente e tutti i risultati puntano allo stesso sito; altrimenti il nome resta senza link. Per le stazioni avviate da Scopri usa direttamente il sito registrato. Serve il plugin DF Now Playing 1.1.</li>
+      </ul>
+    </section>
+
+    <section id="telefono">
+      <h2>Muto durante le telefonate</h2>
+      <p>Il telefono avvisa Radio Remote quando inizia e quando finisce una chiamata; la radio va in muto e, a chiamata chiusa, torna com'era. Serve un'app di automazione sul telefono (per Android: MacroDroid, gratuita fino a 5 macro, oppure Tasker) e il telefono deve essere sul Wi-Fi di casa.</p>
+      <table>
+        <tr><th>Indirizzo</th><th>Effetto</th></tr>
+        <tr><td><code>http://IP_DEL_SERVER:8765/api/call/start</code></td><td>Salva lo stato e mette in muto</td></tr>
+        <tr><td><code>http://IP_DEL_SERVER:8765/api/call/start?duck=4</code></td><td>Invece del muto abbassa il volume a 4 (se era più alto)</td></tr>
+        <tr><td><code>http://IP_DEL_SERVER:8765/api/call/end</code></td><td>Ripristina muto/volume di prima</td></tr>
+      </table>
+      <ul>
+        <li>Se la radio era già in muto o spenta, non cambia nulla; se durante la chiamata hai cambiato il volume a mano, la tua scelta viene rispettata.</li>
+        <li>Squillo e risposta possono chiamare entrambi <code>start</code>: conta solo il primo.</li>
+        <li>Funziona con GET e POST; puoi provarlo aprendo gli indirizzi nel browser.</li>
+        <li>Per capire cosa è arrivato al Mac apri <code>http://IP_DEL_SERVER:8765/api/call/log</code>: elenca gli ultimi eventi (inizio/fine) con l'orario e cosa è stato fatto.</li>
+        <li>Gli indirizzi pronti da copiare e gli ultimi eventi sono anche in ⚙ Impostazioni → <b>Telefonate</b>.</li>
+        <li>Consiglio: metti il vincolo Wi-Fi solo sulla macro di inizio chiamata, o su nessuna. La fine chiamata è innocua: ripristina solo se l'inizio ha messo in muto.</li>
+        <li>Le chiamate WhatsApp/Meet non passano dal telefono "classico": l'app di automazione le vede solo come notifiche, in modo meno affidabile.</li>
+      </ul>
+    </section>
+
+    <section id="tastiera">
+      <h2>Scorciatoie da tastiera</h2>
+      <p>Il riepilogo è sempre visibile nella colonna di sinistra del pannello, sotto lo Sleep timer. Attive quando la pagina è in primo piano; non scattano mentre scrivi in un campo o con le Impostazioni aperte. L'azione eseguita compare per un attimo in alto.</p>
+      <table>
+        <tr><th>Tasto</th><th>Azione</th></tr>
+        <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>Volume ±1 (premendo più volte parte un solo comando alla fine)</td></tr>
+        <tr><td><kbd>Shift</kbd> + <kbd>↑</kbd> <kbd>↓</kbd></td><td>Volume ±3</td></tr>
+        <tr><td><kbd>M</kbd></td><td>Muto on/off</td></tr>
+        <tr><td><kbd>V</kbd></td><td>Comando vocale (avvia/ferma l'ascolto)</td></tr>
+        <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>FM: scan intelligente · DAB: stazione · Internet: preset · Stream: preferito · Lettore/BT: brano</td></tr>
+        <tr><td><kbd>Shift</kbd> + <kbd>←</kbd> <kbd>→</kbd></td><td>FM: sintonia fine ±0,05 MHz</td></tr>
+      </table>
+    </section>
+
+    <section id="impostazioni">
+      <h2>Impostazioni</h2>
+      <p>Si aprono con l'icona ⚙ in alto.</p>
+      <ul>
+        <li><b>IP radio e PIN</b>: "Salva e prova" verifica che la radio risponda prima di salvare. Il PIN predefinito delle radio Frontier è <code>1234</code>.</li>
+        <li><b>Aspetto</b>: Automatico (segue il sistema), Chiaro o Scuro. La scelta vale per il singolo browser.</li>
+        <li><b>Ricerca in rete</b>: "Cerca radio" trova le radio compatibili sulla rete (circa 5 secondi); "Usa questa" la imposta.</li>
+        <li><b>Stato</b>: indica se la radio risponde e quando è stata fatta l'ultima ricerca.</li>
+      </ul>
+      <h3>Se la radio cambia indirizzo</h3>
+      <p>Se la radio smette di rispondere, Radio Remote la cerca da sola in rete (al massimo una volta al minuto) e salva il nuovo indirizzo. Con un indirizzo riservato (DHCP) sul router non dovrebbe succedere.</p>
+    </section>
+
+    <section id="problemi">
+      <h2>Risoluzione problemi</h2>
+      <h3>"Radio non raggiungibile"</h3>
+      <ul>
+        <li>Controlla che la radio sia alimentata e collegata al Wi-Fi.</li>
+        <li>⚙ Impostazioni → <b>Cerca radio</b>.</li>
+        <li>Prova dal browser: <code>http://IP_DELLA_RADIO/fsapi/GET/netRemote.sys.info.friendlyName?pin=1234</code> deve rispondere <code>FS_OK</code>.</li>
+      </ul>
+      <h3>La pagina non si apre</h3>
+      <p>Il servizio sul Mac Mini potrebbe essere fermo. Sul Mac Mini, nel Terminale:</p>
+<pre># stato e riavvio
+launchctl list | grep radioremote
+launchctl kickstart -k gui/$(id -u)/it.digitalfaber.radioremote
+
+# ultime righe del log
+tail -30 ~/progetti/radio-remote/radio-remote.log
+
+# versione in esecuzione
+curl -s http://localhost:8765/api/version</pre>
+      <ul>
+        <li>Il Mac non deve andare in stop: Impostazioni di Sistema → Energia → impedisci lo stop automatico.</li>
+        <li>Il servizio parte al login: con il login automatico attivo riparte anche dopo un riavvio.</li>
+      </ul>
+      <h3>Dopo un aggiornamento la pagina sembra vecchia</h3>
+      <p>Ricarica forzando la cache: <kbd>Cmd</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd> (Mac) o <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>R</kbd>.</p>
+      <h3>Cartelle di Sfoglia lente o incomplete</h3>
+      <p>Torna al menu con ⌂ e riapri la cartella. Le app UNDOK/OKTIV aperte in parallelo possono interferire con la navigazione dei menu.</p>
+    </section>
+
+    <section id="limiti">
+      <h2>Limiti noti</h2>
+      <ul>
+        <li><b>Preset</b>: non si possono eliminare né riordinare, e il nome sulla radio non è modificabile. Questi limiti dipendono dal firmware della radio.</li>
+        <li><b>Sveglie</b>: non sono accessibili via rete su questo modello.</li>
+        <li><b>Bitrate delle Internet radio della radio</b>: il catalogo della radio (Sfoglia, preset) non comunica il bitrate né l'indirizzo dello stream, quindi lì non si può mostrare né filtrare. Bitrate e filtro sono disponibili solo per le stazioni di Scopri.</li>
+        <li><b>Segnale</b>: si misura solo per la stazione in onda, non per tutte quelle della lista.</li>
+        <li><b>Preferiti online</b> (portale Frontier): si gestiscono dal portale, non da Radio Remote; li trovi in Sfoglia se presenti.</li>
+        <li><b>Stream da Scopri</b>: in questa modalità i preset della radio non si usano; salva le stazioni nei Preferiti di Radio Remote.</li>
+        <li><b>Uso da fuori casa</b>: Radio Remote funziona solo sulla rete locale.</li>
+      </ul>
+    </section>
+
+    <section id="versioni">
+      <h2>Registro versioni</h2>
+      <table class="log">
+        <tr><th>Versione</th><th>Novità</th></tr>
+        <tr><td>5.11.0</td><td>Versione pubblica: percorsi dei dati configurabili (<code>RR_DATA_DIR</code>), ricerca automatica della radio senza IP iniziale, immagine Docker con voce espeak-ng fuori da macOS, app installabile (PWA), test automatici. <span class="muted">02/12/2026</span></td></tr>
+        <tr><td>5.10.1</td><td>Mini player ed estensione Chrome: pulsanti − e + accanto al volume (non nella striscia fluttuante, dove non c'è spazio). <span class="muted">10/11/2026</span></td></tr>
+        <tr><td>5.10.0</td><td>Pulsanti − e + ai lati di volume, bassi e alti per regolare a passi di 1. Estensione Chrome e mini player: frecce ↑↓ per il volume, ←→ per stazione o preset, M muto, V voce, attivi appena si apre il popup. <span class="muted">10/11/2026</span></td></tr>
+        <tr><td>5.9.1</td><td>Radiogiornale: dopo un riavvio del servizio non riparte una seconda volta nello stesso giorno; errori più leggibili nel log. <span class="muted">21/10/2026</span></td></tr>
+        <tr><td>5.9.0</td><td>Controllo del portale Frontier ogni 5 minuti (ogni minuto quando è giù): pallino "Frontier" nella barra in alto; se il portale non risponde, il passaggio a Radio Internet chiede conferma (secondo clic) per non bloccare la radio; avviso nel riquadro di riproduzione. <span class="muted">21/10/2026</span></td></tr>
+        <tr><td>5.8.5</td><td>Ripiego dei preset internet: prima esce da Radio Internet (che resta bloccata in attesa del portale) e poi manda lo stream; ricerca per nome più tollerante. <span class="muted">21/10/2026</span></td></tr>
+        <tr><td>5.8.4</td><td>Preset di Radio Internet: se la stazione non parte entro una dozzina di secondi (portale Frontier lento o giù), Radio Remote la cerca per nome su Radio Browser e manda lo stream direttamente alla radio. <span class="muted">21/10/2026</span></td></tr>
+        <tr><td>5.8.3</td><td>Radiogiornale: meteo con tre tentativi ed errori scritti nel log; notizie senza "prima, seconda, terza"; nuovo ritmo "Sciolto"; a fine lettura, se la radio non riparte da sola, risintonizza l'ultimo preset usato su quella sorgente. <span class="muted">21/10/2026</span></td></tr>
+        <tr><td>5.8.2</td><td>Equalizzatore spostato nel riquadro di riproduzione, accanto ai comandi, in forma compatta; la colonna di sinistra tiene lo Sleep timer. <span class="muted">20/10/2026</span></td></tr>
+        <tr><td>5.8.1</td><td>Equalizzatore: selettore a tutta larghezza e cursori dentro il riquadro. <span class="muted">20/10/2026</span></td></tr>
+        <tr><td>5.8.0</td><td>Equalizzatore: con "Il mio EQ" si regolano bassi, alti e loudness dal pannello. Widget del sito: il nome della stazione diventa un link al suo sito (plugin DF Now Playing 1.1). <span class="muted">20/10/2026</span></td></tr>
+        <tr><td>5.7.2</td><td>Radiogiornale: voce a 24 kHz (meno "chiusa") in blocchi da ~30 secondi; numeri letti correttamente (1.800 → milleottocento, %, €, gradi); a fine lettura, senza stazione "Dopo", torna quella di prima. <span class="muted">18/10/2026</span></td></tr>
+        <tr><td>5.7.1</td><td>Radiogiornale inviato alla radio una sezione alla volta (la radio si fermava a metà dei file lunghi); ragionamento esteso di Claude disattivato, causa del testo troncato. <span class="muted">18/10/2026</span></td></tr>
+        <tr><td>5.7</td><td>Radiogiornale alla prima accensione del giorno (preparato in anticipo) o a orario fisso; pulsante e comando vocale "Salta il radiogiornale"; testo più asciutto (un paragrafo per notizia, senza orario nel saluto); audio a 16 kHz, più leggero; Corriere al posto del Post. <span class="muted">18/10/2026</span></td></tr>
+        <tr><td>5.6.2</td><td>Radiogiornale: anteprima del testo a tutta altezza con conteggio parole e durata stimata; avviso se Claude interrompe il testo. <span class="muted">18/10/2026</span></td></tr>
+        <tr><td>5.6.1</td><td>Radiogiornale: le notizie seguono una classifica d'importanza (Google News Italia) e vengono raccontate con il testo dei feed (ANSA notizie principali, Il Post); diagnostica delle fonti. <span class="muted">17/10/2026</span></td></tr>
+        <tr><td>5.6</td><td>Radiogiornale: sezioni con pause e stacco sonoro (swoosh o campanello), voce più lenta e regolabile, durata a scelta con notizie in due paragrafi, curiosità da Wikipedia, filtro eventi d'agenda ed emoji, diagnostica quando Claude non scrive il testo, "Prossimo" e "Ultimo" nello stato. <span class="muted">17/10/2026</span></td></tr>
+        <tr><td>5.5</td><td>Radiogiornale del mattino con voce del Mac e testo di Claude (meteo, agenda, notizie); widget "sto ascoltando" per il sito con plugin WordPress; sezione Telefonate nelle Impostazioni; all'accensione sorgente e stazione di default; mini player senza selettore vuoto. <span class="muted">17/10/2026</span></td></tr>
+        <tr><td>5.4.7</td><td>Telefonate: una "fine chiamata" mai arrivata non blocca più le chiamate successive; registro eventi su <code>/api/call/log</code>. <span class="muted">16/10/2026</span></td></tr>
+        <tr><td>5.4.6</td><td>Muto automatico durante le telefonate (<code>/api/call/start</code> e <code>/end</code>, da MacroDroid/Tasker). <span class="muted">16/10/2026</span></td></tr>
+        <tr><td>5.4.5</td><td>Comandi vocali: "lista di radio…" mostra i risultati in Scopri (o nel mini player) senza farne partire nessuna; "metti…" continua a far partire la migliore. <span class="muted">16/10/2026</span></td></tr>
+        <tr><td>5.4.4</td><td>Scopri: eliminati i doppioni della stessa stazione registrata più volte; nota AI più pulita. <span class="muted">16/10/2026</span></td></tr>
+        <tr><td>5.4.3</td><td>Scorciatoie da tastiera spostate dalle Impostazioni alla colonna di sinistra del pannello. <span class="muted">16/10/2026</span></td></tr>
+        <tr><td>5.4.2</td><td>Finestra fluttuante ridotta a striscia compatta; corretto lo spazio bianco sotto il player. <span class="muted">16/10/2026</span></td></tr>
+        <tr><td>5.4.1</td><td>Mini player: selettore di sorgente (con ♥ Preferiti) sopra l'elenco. <span class="muted">16/10/2026</span></td></tr>
+        <tr><td>5.4</td><td>Scopri: filtro per qualità minima (bitrate), evidenziato per fascia nei risultati; anche via AI e comandi vocali. <span class="muted">16/10/2026</span></td></tr>
+        <tr><td>5.3.1</td><td>Mini player: preset e preferiti in un elenco verticale con barra di scorrimento; finestra più alta. <span class="muted">16/10/2026</span></td></tr>
+        <tr><td>5.3</td><td>Comandi vocali con Claude, link a testo/Spotify/YouTube del brano in onda, mini player (finestra fluttuante ed estensione per la toolbar di Chrome). <span class="muted">16/10/2026</span></td></tr>
+        <tr><td>5.2</td><td>Stop e Riprendi in Internet radio e DAB, dove la radio non accetta la pausa. <span class="muted">16/10/2026</span></td></tr>
+        <tr><td>5.1</td><td>Scopri più affidabile: stop prima di cambiare stazione, playlist risolte, tentativo automatico tramite il Mac se la radio rifiuta l'indirizzo, messaggi d'errore con il codice UPnP.</td></tr>
+        <tr><td>5.0</td><td>Scopri: ricerca AI tra le stazioni di Radio Browser, invio alla radio via DLNA, titolo del brano dagli stream, Preferiti illimitati e riordinabili.</td></tr>
+        <tr><td>4.9</td><td>Guida integrata, numero di versione, informazioni su Digital Faber.</td></tr>
+        <tr><td>4.8</td><td>Liste di Sfoglia e preset non più troncate; caricamento automatico scorrendo.</td></tr>
+        <tr><td>4.7</td><td>Scan FM intelligente con indicatore di segnale, soglia regolabile e RDS.</td></tr>
+        <tr><td>4.6</td><td>DAB: stazioni con le frecce, scansione completa, rimozione stazioni non ricevibili.</td></tr>
+        <tr><td>4.5</td><td>Scorciatoie da tastiera; stato del muto più evidente.</td></tr>
+        <tr><td>4.4</td><td>Pulsante ☆ Salva nel player con scelta dello slot.</td></tr>
+        <tr><td>4.3</td><td>Gestione preset: salvataggio, nomi personalizzati, nomi RDS automatici in FM.</td></tr>
+        <tr><td>4.2</td><td>Layout: colonna preset scorrevole, eliminato lo spazio vuoto sotto il player.</td></tr>
+        <tr><td>4.1</td><td>Tema chiaro/scuro selezionabile.</td></tr>
+        <tr><td>4.0</td><td>Nuova interfaccia Digital Faber responsive; play/pausa, sintonizzatore FM, sleep timer, EQ, Sfoglia e Cerca.</td></tr>
+        <tr><td>3.x</td><td>Pannello Impostazioni con IP, PIN e ricerca radio; compatibilità con Python 3.9.</td></tr>
+        <tr><td>2.0</td><td>Ricerca automatica della radio se cambia indirizzo.</td></tr>
+        <tr><td>1.0</td><td>Prima versione: accensione, volume, muto, sorgenti, preset, now playing.</td></tr>
+      </table>
+    </section>
+
+    <section id="info">
+      <h2>Info</h2>
+      <p>Radio Remote è un progetto <b>Digital Faber</b>: consulenza digitale, siti WordPress e automazioni per piccole e medie imprese.</p>
+      <dl class="df">
+        <dt>Sito</dt><dd><a href="https://digitalfaber.it" target="_blank" rel="noopener">digitalfaber.it</a></dd>
+        <dt>Codice</dt><dd><a href="https://github.com/digitalfaber/radio-remote" target="_blank" rel="noopener">github.com/digitalfaber/radio-remote</a> · licenza MIT</dd>
+      </dl>
+      <h3>Note tecniche</h3>
+      <p class="muted">Backend Python (FastAPI) in esecuzione sul Mac Mini, che comunica con la radio tramite l'API locale FSAPI di Frontier Silicon e, per Scopri, tramite UPnP/DLNA. Stazioni da Radio Browser (radio-browser.info), ricerca AI con Claude di Anthropic. Frontend HTML/CSS/JS senza dipendenze esterne. Hama, Frontier Silicon, UNDOK e OKTIV sono marchi dei rispettivi proprietari; Radio Remote non è affiliato a essi.</p>
+    </section>
+
+    <footer>Radio Remote <span id="verFoot">v5.11.0 · 02/12/2026</span> · © Digital Faber · MIT</footer>
+  </main>
+</div>
+
+<script>
+// Indice: generato dalle sezioni, con evidenziazione della sezione visibile
+const toc = document.getElementById('toc'), sel = document.getElementById('tocSel');
+const secs = [...document.querySelectorAll('main > section, main > .hero')];
+const title = s => s.id === 'panoramica' ? 'Panoramica' : s.querySelector('h2').textContent;
+for (const s of secs) {
+  const a = document.createElement('a');
+  a.href = '#' + s.id; a.textContent = title(s);
+  toc.appendChild(a);
+  sel.add(new Option(title(s), s.id));
+}
+sel.onchange = () => document.getElementById(sel.value).scrollIntoView();
+const links = [...toc.querySelectorAll('a')];
+const io = new IntersectionObserver(entries => {
+  for (const e of entries) if (e.isIntersecting) {
+    links.forEach(l => l.classList.toggle('on', l.hash === '#' + e.target.id));
+    sel.value = e.target.id;
+  }
+}, { rootMargin: '-80px 0px -70% 0px' });
+secs.forEach(s => io.observe(s));
+// in fondo alla pagina l'ultima sezione (Info) è troppo corta per diventare "attiva": la forzo
+addEventListener('scroll', () => {
+  if (innerHeight + scrollY >= document.body.scrollHeight - 4) {
+    const last = secs[secs.length - 1].id;
+    links.forEach(l => l.classList.toggle('on', l.hash === '#' + last));
+    sel.value = last;
+  }
+}, { passive: true });
+
+// Versione letta dal backend (quella effettivamente in esecuzione)
+fetch('/api/version').then(r => r.ok ? r.json() : null).then(v => {
+  if (!v) return;
+  const d = v.date.split('-').reverse().join('/');
+  document.getElementById('ver').textContent = document.getElementById('verFoot').textContent = `v${v.version} · ${d}`;
+}).catch(() => {});
+</script>
+</body>
+</html>
